@@ -1,0 +1,146 @@
+/* ============================================================
+   THE DIGITAL MIND PALACE — Reusable Components
+   ------------------------------------------------------------
+   01. Chamber header (eyebrow / title / description)
+   02. Glass panel
+   03. Buttons
+   04. Chips
+   05. Scroll-reveal primitives
+   ============================================================ */
+
+/* ------------------------------------------------------------
+   01. CHAMBER HEADER
+------------------------------------------------------------ */
+.chamber-head {
+  max-width: 640px;
+  margin-bottom: var(--sp-6);
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--cyan);
+  margin-bottom: var(--sp-3);
+}
+
+.eyebrow::before {
+  content: "";
+  width: 34px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--cyan));
+}
+
+.chamber-title {
+  font-size: var(--fs-xl);
+  margin-bottom: var(--sp-3);
+}
+
+.chamber-title .accent {
+  background: var(--grad-aurora);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.chamber-desc {
+  color: var(--ink-muted);
+  font-size: var(--fs-base);
+  max-width: 56ch;
+}
+
+/* ------------------------------------------------------------
+   02. GLASS PANEL
+------------------------------------------------------------ */
+.glass {
+  background: var(--glass);
+  border: 1px solid var(--stroke);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-radius: var(--radius-lg);
+}
+
+/* ------------------------------------------------------------
+   03. BUTTONS
+------------------------------------------------------------ */
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0.95em 2em;
+  border-radius: 100px;
+  font-weight: 600;
+  font-size: var(--fs-sm);
+  letter-spacing: 0.02em;
+  transition: transform var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
+  will-change: transform;
+}
+
+.btn-primary {
+  color: #fff;
+  background: var(--grad-brand);
+  box-shadow: 0 8px 30px rgba(124, 108, 255, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+.btn-primary:hover {
+  box-shadow: 0 12px 44px rgba(124, 108, 255, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+.btn-ghost {
+  color: var(--ink-soft);
+  border: 1px solid var(--stroke-strong);
+  background: var(--glass);
+}
+
+.btn-ghost:hover {
+  color: var(--ink);
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+.btn .arrow {
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+
+.btn:hover .arrow {
+  transform: translateX(4px);
+}
+
+/* ------------------------------------------------------------
+   04. CHIPS
+------------------------------------------------------------ */
+.chip {
+  display: inline-block;
+  padding: 5px 14px;
+  border-radius: 100px;
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  color: var(--ink-soft);
+  background: var(--glass-strong);
+  border: 1px solid var(--stroke);
+}
+
+/* ------------------------------------------------------------
+   05. SCROLL-REVEAL PRIMITIVES
+   js/effects.js flips elements to .is-revealed when they enter
+   the viewport. --reveal-delay staggers siblings.
+------------------------------------------------------------ */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(34px);
+  transition: opacity var(--dur-slow) var(--ease-out), transform var(--dur-slow) var(--ease-out);
+  transition-delay: var(--reveal-delay, 0s);
+}
+
+[data-reveal="left"]  { transform: translateX(-44px); }
+[data-reveal="right"] { transform: translateX(44px); }
+[data-reveal="scale"] { transform: scale(0.88); }
+
+[data-reveal].is-revealed {
+  opacity: 1;
+  transform: none;
+}

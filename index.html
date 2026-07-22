@@ -1,0 +1,2655 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="The Digital Mind Palace of Gokul Suresh — Full-Stack Engineer & Product Designer. Step inside an interactive space of memories, projects, skills and ideas." />
+<meta name="author" content="Gokul Suresh" />
+<title>Gokul Suresh — The Digital Mind Palace</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='42' fill='%23090914'/%3E%3Ccircle cx='50' cy='50' r='18' fill='none' stroke='%237c6cff' stroke-width='6'/%3E%3Ccircle cx='50' cy='50' r='34' fill='none' stroke='%234cc9f0' stroke-width='3' stroke-dasharray='8 10'/%3E%3C/svg%3E" />
+
+<style>
+/* ============================================================
+   THE DIGITAL MIND PALACE — Gokul Suresh
+   ------------------------------------------------------------
+   01. Design Tokens
+   02. Reset & Base
+   03. Utilities & Shared Components
+   04. Loader
+   05. Gateway (Arrival Experience)
+   06. Cursor & Global Canvas
+   07. Navigation
+   08. Identity Chamber (Hero)
+   09. Memory Timeline
+   10. Project Universe
+   11. Skill Constellation
+   12. Thought Lab
+   13. Achievement Vault
+   14. Future Roadmap
+   15. Communication Terminal
+   16. Footer
+   17. Motion & Accessibility
+   ============================================================ */
+
+/* ------------------------------------------------------------
+   01. DESIGN TOKENS
+------------------------------------------------------------ */
+:root {
+  /* Surfaces */
+  --bg-void:        #050510;
+  --bg-deep:        #08081a;
+  --bg-raised:      #0d0d24;
+  --bg-panel:       rgba(20, 20, 46, 0.55);
+  --glass:          rgba(255, 255, 255, 0.045);
+  --glass-strong:   rgba(255, 255, 255, 0.08);
+  --stroke:         rgba(255, 255, 255, 0.09);
+  --stroke-strong:  rgba(255, 255, 255, 0.16);
+
+  /* Ink */
+  --ink:            #eef0ff;
+  --ink-soft:       #b9bede;
+  --ink-muted:      #8a90b8;
+  --ink-faint:      #5c628a;
+
+  /* Accents */
+  --violet:         #7c6cff;
+  --cyan:           #4cc9f0;
+  --teal:           #5eead4;
+  --pink:           #f472b6;
+  --amber:          #fbbf24;
+  --green:          #4ade80;
+
+  --grad-brand:     linear-gradient(120deg, #7c6cff 0%, #4cc9f0 100%);
+  --grad-aurora:    linear-gradient(120deg, #7c6cff, #4cc9f0 45%, #5eead4);
+  --glow-violet:    0 0 60px rgba(124, 108, 255, 0.35);
+  --glow-cyan:      0 0 60px rgba(76, 201, 240, 0.30);
+
+  /* Fluid type scale */
+  --fs-xs:    clamp(0.72rem, 0.68rem + 0.15vw, 0.8rem);
+  --fs-sm:    clamp(0.84rem, 0.8rem + 0.2vw, 0.95rem);
+  --fs-base:  clamp(0.98rem, 0.92rem + 0.3vw, 1.12rem);
+  --fs-md:    clamp(1.15rem, 1.05rem + 0.5vw, 1.4rem);
+  --fs-lg:    clamp(1.5rem, 1.3rem + 1vw, 2.1rem);
+  --fs-xl:    clamp(2rem, 1.6rem + 2vw, 3.2rem);
+  --fs-hero:  clamp(2.6rem, 1.8rem + 4.2vw, 5.4rem);
+
+  /* Spacing scale */
+  --sp-1: clamp(0.25rem, 0.24rem + 0.1vw, 0.35rem);
+  --sp-2: clamp(0.5rem, 0.46rem + 0.2vw, 0.7rem);
+  --sp-3: clamp(0.85rem, 0.75rem + 0.4vw, 1.1rem);
+  --sp-4: clamp(1.25rem, 1.1rem + 0.7vw, 1.8rem);
+  --sp-5: clamp(2rem, 1.7rem + 1.4vw, 3rem);
+  --sp-6: clamp(3rem, 2.4rem + 2.6vw, 4.8rem);
+  --sp-7: clamp(4.5rem, 3.4rem + 4.5vw, 7.5rem);
+
+  /* Geometry */
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
+  --container: min(1180px, 92vw);
+
+  /* Fonts */
+  --font-sans: "Inter", "Segoe UI Variable Display", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-mono: "Cascadia Code", "JetBrains Mono", ui-monospace, "SF Mono", Consolas, monospace;
+
+  /* Motion */
+  --ease-out:    cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --dur-fast:  0.25s;
+  --dur-med:   0.6s;
+  --dur-slow:  1.1s;
+}
+
+/* ------------------------------------------------------------
+   02. RESET & BASE
+------------------------------------------------------------ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-sans);
+  font-size: var(--fs-base);
+  line-height: 1.65;
+  color: var(--ink);
+  background: var(--bg-void);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+body.is-locked { overflow: hidden; height: 100dvh; }
+body.is-modal-open { overflow: hidden; }
+
+::selection { background: rgba(124, 108, 255, 0.45); color: #fff; }
+
+img { max-width: 100%; display: block; }
+button { font: inherit; color: inherit; background: none; border: none; cursor: pointer; }
+a { color: inherit; text-decoration: none; }
+ul, ol { list-style: none; }
+
+h1, h2, h3, h4 { font-weight: 700; line-height: 1.12; letter-spacing: -0.02em; text-wrap: balance; }
+
+:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Ambient background layers behind everything */
+.ambient {
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background:
+    radial-gradient(60rem 40rem at 15% -10%, rgba(124, 108, 255, 0.14), transparent 60%),
+    radial-gradient(50rem 36rem at 90% 20%, rgba(76, 201, 240, 0.10), transparent 60%),
+    radial-gradient(46rem 40rem at 50% 110%, rgba(244, 114, 182, 0.07), transparent 60%),
+    var(--bg-void);
+}
+/* Fine film-grain via inline SVG noise — adds tactility to gradients */
+.grain {
+  position: fixed; inset: -50%; z-index: 3; pointer-events: none; opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: grain-shift 9s steps(6) infinite;
+}
+@keyframes grain-shift {
+  0%, 100% { transform: translate(0, 0); }
+  20% { transform: translate(-4%, 3%); }
+  40% { transform: translate(3%, -4%); }
+  60% { transform: translate(-3%, -2%); }
+  80% { transform: translate(4%, 4%); }
+}
+
+#space-canvas {
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+}
+
+.skip-link {
+  position: fixed; top: -100px; left: 16px; z-index: 300;
+  padding: 10px 18px; border-radius: 8px;
+  background: var(--violet); color: #fff; font-weight: 600;
+  transition: top 0.3s var(--ease-out);
+}
+.skip-link:focus { top: 16px; }
+
+/* ------------------------------------------------------------
+   03. UTILITIES & SHARED COMPONENTS
+------------------------------------------------------------ */
+.container { width: var(--container); margin-inline: auto; position: relative; }
+
+.chamber { position: relative; z-index: 1; padding-block: var(--sp-7); }
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+/* Section header pattern */
+.chamber-head { max-width: 640px; margin-bottom: var(--sp-6); }
+.eyebrow {
+  display: inline-flex; align-items: center; gap: 12px;
+  font-family: var(--font-mono); font-size: var(--fs-xs);
+  letter-spacing: 0.28em; text-transform: uppercase;
+  color: var(--cyan); margin-bottom: var(--sp-3);
+}
+.eyebrow::before {
+  content: ""; width: 34px; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--cyan));
+}
+.chamber-title { font-size: var(--fs-xl); margin-bottom: var(--sp-3); }
+.chamber-title .accent {
+  background: var(--grad-aurora);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.chamber-desc { color: var(--ink-muted); font-size: var(--fs-base); max-width: 56ch; }
+
+/* Glass panel */
+.glass {
+  background: var(--glass);
+  border: 1px solid var(--stroke);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-radius: var(--radius-lg);
+}
+
+/* Buttons */
+.btn {
+  position: relative; display: inline-flex; align-items: center; gap: 10px;
+  padding: 0.95em 2em; border-radius: 100px;
+  font-weight: 600; font-size: var(--fs-sm); letter-spacing: 0.02em;
+  transition: transform var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
+  will-change: transform;
+}
+.btn-primary {
+  color: #fff; background: var(--grad-brand);
+  box-shadow: 0 8px 30px rgba(124, 108, 255, 0.35), inset 0 1px 0 rgba(255,255,255,0.25);
+}
+.btn-primary:hover { box-shadow: 0 12px 44px rgba(124, 108, 255, 0.5), inset 0 1px 0 rgba(255,255,255,0.25); }
+.btn-ghost {
+  color: var(--ink-soft); border: 1px solid var(--stroke-strong);
+  background: var(--glass);
+}
+.btn-ghost:hover { color: var(--ink); border-color: rgba(255,255,255,0.3); }
+.btn .arrow { transition: transform var(--dur-fast) var(--ease-out); }
+.btn:hover .arrow { transform: translateX(4px); }
+
+/* Tag chip */
+.chip {
+  display: inline-block; padding: 5px 14px; border-radius: 100px;
+  font-family: var(--font-mono); font-size: var(--fs-xs);
+  color: var(--ink-soft); background: var(--glass-strong);
+  border: 1px solid var(--stroke);
+}
+
+/* Scroll reveal primitives */
+[data-reveal] {
+  opacity: 0; transform: translateY(34px);
+  transition: opacity var(--dur-slow) var(--ease-out), transform var(--dur-slow) var(--ease-out);
+  transition-delay: var(--reveal-delay, 0s);
+}
+[data-reveal].is-revealed { opacity: 1; transform: none; }
+[data-reveal="left"]  { transform: translateX(-44px); }
+[data-reveal="right"] { transform: translateX(44px); }
+[data-reveal="scale"] { transform: scale(0.88); }
+[data-reveal].is-revealed { transform: none; }
+
+/* Scroll progress bar */
+.scroll-progress {
+  position: fixed; top: 0; left: 0; height: 2px; width: 100%;
+  z-index: 210; pointer-events: none;
+  background: rgba(255,255,255,0.04);
+}
+.scroll-progress span {
+  display: block; height: 100%; width: 100%;
+  background: var(--grad-aurora);
+  transform-origin: left; transform: scaleX(0);
+}
+
+/* ------------------------------------------------------------
+   04. LOADER — the palace boots up
+------------------------------------------------------------ */
+.loader {
+  position: fixed; inset: 0; z-index: 260;
+  display: grid; place-items: center;
+  background: var(--bg-void);
+  transition: opacity 0.7s var(--ease-out), visibility 0.7s;
+}
+.loader.is-done { opacity: 0; visibility: hidden; }
+.loader-core { text-align: center; }
+.loader-orb {
+  width: 74px; height: 74px; margin: 0 auto var(--sp-4);
+  border-radius: 50%; position: relative;
+  background: radial-gradient(circle at 35% 30%, rgba(124,108,255,0.9), rgba(76,201,240,0.35) 55%, transparent 75%);
+  animation: orb-pulse 1.6s var(--ease-out) infinite;
+}
+.loader-orb::before, .loader-orb::after {
+  content: ""; position: absolute; inset: -14px; border-radius: 50%;
+  border: 1px solid rgba(124, 108, 255, 0.4);
+  animation: orb-ring 1.6s var(--ease-out) infinite;
+}
+.loader-orb::after { animation-delay: 0.5s; }
+@keyframes orb-pulse { 50% { transform: scale(1.08); filter: brightness(1.3); } }
+@keyframes orb-ring {
+  from { transform: scale(0.7); opacity: 1; }
+  to   { transform: scale(1.5); opacity: 0; }
+}
+.loader-label {
+  font-family: var(--font-mono); font-size: var(--fs-xs);
+  letter-spacing: 0.3em; text-transform: uppercase; color: var(--ink-muted);
+  margin-bottom: var(--sp-3);
+}
+.loader-bar {
+  width: 210px; height: 2px; margin: 0 auto; border-radius: 2px;
+  background: rgba(255,255,255,0.08); overflow: hidden;
+}
+.loader-bar span {
+  display: block; height: 100%; width: 0%;
+  background: var(--grad-brand);
+  transition: width 0.25s ease;
+}
+.loader-status {
+  margin-top: var(--sp-3);
+  font-family: var(--font-mono); font-size: var(--fs-xs); color: var(--ink-faint);
+  min-height: 1.4em;
+}
+
+/* ------------------------------------------------------------
+   05. GATEWAY — Arrival Experience
+------------------------------------------------------------ */
+.gateway {
+  position: fixed; inset: 0; z-index: 240;
+  display: grid; place-items: center; text-align: center;
+  background:
+    radial-gradient(52rem 52rem at 50% 46%, rgba(124, 108, 255, 0.14), transparent 62%),
+    var(--bg-void);
+  transition: opacity 1s var(--ease-out), visibility 1s;
+  overflow: hidden;
+}
+.gateway.is-open { opacity: 0; visibility: hidden; }
+
+/* The rotating portal rings */
+.portal { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; }
+.portal-ring {
+  position: absolute; border-radius: 50%;
+  border: 1px solid rgba(124, 108, 255, 0.22);
+  transition: transform 1.3s var(--ease-out), opacity 1.3s var(--ease-out);
+}
+.portal-ring.r1 {
+  width: min(34rem, 78vw); height: min(34rem, 78vw);
+  border-color: rgba(124, 108, 255, 0.35);
+  animation: spin 26s linear infinite;
+  border-top-color: rgba(76, 201, 240, 0.8);
+}
+.portal-ring.r2 {
+  width: min(46rem, 96vw); height: min(46rem, 96vw);
+  animation: spin 40s linear infinite reverse;
+  border-bottom-color: rgba(124, 108, 255, 0.7);
+  border-style: dashed;
+}
+.portal-ring.r3 {
+  width: min(60rem, 120vw); height: min(60rem, 120vw);
+  opacity: 0.5;
+  animation: spin 60s linear infinite;
+  border-left-color: rgba(94, 234, 212, 0.5);
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* When entering, rings blast outward */
+.gateway.is-entering .portal-ring { transform: scale(2.6); opacity: 0; animation-play-state: paused; }
+.gateway.is-entering .gateway-inner { transform: scale(0.92); opacity: 0; }
+
+.gateway-inner {
+  position: relative; z-index: 2; width: var(--container);
+  transition: transform 1s var(--ease-out), opacity 0.8s var(--ease-out);
+}
+.gateway-eyebrow {
+  font-family: var(--font-mono); font-size: var(--fs-xs);
+  letter-spacing: 0.4em; text-transform: uppercase; color: var(--cyan);
+  margin-bottom: var(--sp-4);
+  opacity: 0; animation: word-rise 0.9s var(--ease-out) 0.2s forwards;
+}
+.gateway-statement {
+  font-size: var(--fs-hero); font-weight: 700; letter-spacing: -0.03em;
+  max-width: 18ch; margin-inline: auto; line-height: 1.08;
+}
+.gateway-statement .word {
+  display: inline-block; opacity: 0; transform: translateY(0.6em) rotate(2deg);
+  animation: word-rise 0.85s var(--ease-out) forwards;
+}
+.gateway-statement .word.glow {
+  background: var(--grad-aurora);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+@keyframes word-rise { to { opacity: 1; transform: none; } }
+
+.gateway-sub {
+  margin-top: var(--sp-4); color: var(--ink-muted); font-size: var(--fs-md);
+  opacity: 0; animation: word-rise 0.9s var(--ease-out) 1.5s forwards;
+}
+.gateway-cta {
+  margin-top: var(--sp-5);
+  opacity: 0; animation: word-rise 0.9s var(--ease-out) 1.9s forwards;
+}
+.gateway-hint {
+  margin-top: var(--sp-4); font-family: var(--font-mono);
+  font-size: var(--fs-xs); color: var(--ink-faint); letter-spacing: 0.14em;
+  opacity: 0; animation: word-rise 0.9s var(--ease-out) 2.3s forwards;
+}
+.gateway-hint kbd {
+  font-family: inherit; padding: 2px 8px; border-radius: 6px;
+  border: 1px solid var(--stroke-strong); background: var(--glass);
+}
+
+/* Flash on entry */
+.gateway-flash {
+  position: absolute; inset: 0; z-index: 3; pointer-events: none;
+  background: radial-gradient(circle at 50% 50%, rgba(180, 170, 255, 0.9), rgba(124, 108, 255, 0.35) 40%, transparent 70%);
+  opacity: 0; transform: scale(0.2);
+}
+.gateway.is-entering .gateway-flash { animation: flash-out 1s var(--ease-out) forwards; }
+@keyframes flash-out {
+  20% { opacity: 0.85; }
+  100% { opacity: 0; transform: scale(3); }
+}
+
+/* ------------------------------------------------------------
+   06. CURSOR
+------------------------------------------------------------ */
+.cursor-dot, .cursor-ring {
+  position: fixed; top: 0; left: 0; z-index: 280; pointer-events: none;
+  border-radius: 50%; transform: translate(-50%, -50%);
+  mix-blend-mode: screen;
+}
+.cursor-dot {
+  width: 6px; height: 6px; background: var(--cyan);
+}
+.cursor-ring {
+  width: 34px; height: 34px;
+  border: 1.5px solid rgba(124, 108, 255, 0.7);
+  transition: width 0.25s var(--ease-out), height 0.25s var(--ease-out),
+              border-color 0.25s, background 0.25s;
+}
+.cursor-ring.is-hover {
+  width: 56px; height: 56px;
+  border-color: rgba(76, 201, 240, 0.9);
+  background: rgba(76, 201, 240, 0.08);
+}
+@media (hover: none), (pointer: coarse) {
+  .cursor-dot, .cursor-ring { display: none; }
+}
+
+/* ------------------------------------------------------------
+   07. NAVIGATION
+------------------------------------------------------------ */
+.nav {
+  position: fixed; top: 18px; left: 50%; z-index: 200;
+  transform: translateX(-50%) translateY(-140%);
+  display: flex; align-items: center; gap: var(--sp-3);
+  padding: 8px 10px 8px 20px;
+  border-radius: 100px;
+  background: rgba(10, 10, 26, 0.6);
+  border: 1px solid var(--stroke);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  transition: transform 0.6s var(--ease-out), box-shadow 0.4s;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+}
+.nav.is-visible { transform: translateX(-50%) translateY(0); }
+.nav.is-hidden  { transform: translateX(-50%) translateY(-140%); }
+
+.nav-brand {
+  display: flex; align-items: center; gap: 10px;
+  font-weight: 700; font-size: var(--fs-sm); letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+.nav-brand-orb {
+  width: 12px; height: 12px; border-radius: 50%;
+  background: var(--grad-brand);
+  box-shadow: 0 0 12px rgba(124, 108, 255, 0.9);
+  animation: orb-pulse 2.4s ease-in-out infinite;
+}
+.nav-links { display: flex; gap: 2px; }
+.nav-links a {
+  position: relative; padding: 8px 13px; border-radius: 100px;
+  font-size: var(--fs-xs); font-weight: 500; letter-spacing: 0.04em;
+  color: var(--ink-muted);
+  transition: color var(--dur-fast), background var(--dur-fast);
+}
+.nav-links a:hover { color: var(--ink); background: var(--glass-strong); }
+.nav-links a.is-active { color: var(--ink); background: rgba(124, 108, 255, 0.18); }
+.nav-links a.is-active::after {
+  content: ""; position: absolute; left: 50%; bottom: 2px;
+  width: 4px; height: 4px; border-radius: 50%; transform: translateX(-50%);
+  background: var(--cyan);
+}
+
+.nav-toggle {
+  display: none; width: 42px; height: 42px; border-radius: 50%;
+  place-items: center; background: var(--glass-strong);
+  border: 1px solid var(--stroke);
+}
+.nav-toggle span, .nav-toggle span::before, .nav-toggle span::after {
+  content: ""; display: block; width: 17px; height: 2px; border-radius: 2px;
+  background: var(--ink); position: relative;
+  transition: transform 0.35s var(--ease-out), opacity 0.25s;
+}
+.nav-toggle span::before { position: absolute; top: -6px; }
+.nav-toggle span::after  { position: absolute; top: 6px; }
+body.menu-open .nav-toggle span { background: transparent; }
+body.menu-open .nav-toggle span::before { transform: translateY(6px) rotate(45deg); }
+body.menu-open .nav-toggle span::after  { transform: translateY(-6px) rotate(-45deg); }
+
+/* Full-screen mobile menu */
+.mobile-menu {
+  position: fixed; inset: 0; z-index: 190;
+  display: grid; place-items: center;
+  background: rgba(5, 5, 16, 0.86);
+  backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
+  opacity: 0; visibility: hidden;
+  transition: opacity 0.45s var(--ease-out), visibility 0.45s;
+}
+body.menu-open .mobile-menu { opacity: 1; visibility: visible; }
+.mobile-menu ul { text-align: center; display: grid; gap: var(--sp-2); }
+.mobile-menu a {
+  display: inline-block; font-size: var(--fs-lg); font-weight: 700;
+  padding: 6px 20px; color: var(--ink-soft);
+  opacity: 0; transform: translateY(20px);
+  transition: opacity 0.5s var(--ease-out), transform 0.5s var(--ease-out), color 0.2s;
+}
+.mobile-menu a:hover { color: var(--cyan); }
+body.menu-open .mobile-menu a { opacity: 1; transform: none; }
+.mobile-menu .m-index {
+  display: block; font-family: var(--font-mono); font-size: var(--fs-xs);
+  color: var(--cyan); letter-spacing: 0.3em;
+}
+
+@media (max-width: 900px) {
+  .nav { left: 50%; width: min(92vw, 480px); justify-content: space-between; }
+  .nav-links { display: none; }
+  .nav-toggle { display: grid; }
+}
+
+/* ------------------------------------------------------------
+   08. IDENTITY CHAMBER (HERO)
+------------------------------------------------------------ */
+.identity {
+  min-height: 100svh;
+  display: grid; align-items: center;
+  padding-top: clamp(6rem, 12vh, 9rem);
+}
+.identity-grid {
+  display: grid; grid-template-columns: 1.15fr 0.85fr;
+  gap: var(--sp-6); align-items: center;
+}
+.identity-tag {
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 7px 16px; border-radius: 100px; margin-bottom: var(--sp-4);
+  background: var(--glass); border: 1px solid var(--stroke);
+  font-family: var(--font-mono); font-size: var(--fs-xs);
+  letter-spacing: 0.18em; text-transform: uppercase; color: var(--teal);
+}
+.identity-tag::before {
+  content: ""; width: 7px; height: 7px; border-radius: 50%;
+  background: var(--green); box-shadow: 0 0 10px var(--green);
+  animation: orb-pulse 2s ease-in-out infinite;
+}
+.identity-name {
+  font-size: var(--fs-hero); letter-spacing: -0.035em; margin-bottom: var(--sp-2);
+}
+.identity-name .surname {
+  display: block;
+  background: var(--grad-aurora);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.identity-role {
+  font-size: var(--fs-md); color: var(--ink-soft); font-weight: 500;
+  margin-bottom: var(--sp-4);
+  display: flex; align-items: baseline; gap: 0.5ch; flex-wrap: wrap;
+}
+.identity-role .swap {
+  color: var(--cyan); font-family: var(--font-mono); font-size: 0.92em;
+  border-right: 2px solid var(--cyan); padding-right: 3px; white-space: nowrap;
+  animation: caret-blink 1s step-end infinite;
+}
+@keyframes caret-blink { 50% { border-color: transparent; } }
+.identity-bio { color: var(--ink-muted); max-width: 52ch; margin-bottom: var(--sp-5); }
+.identity-actions { display: flex; gap: var(--sp-3); flex-wrap: wrap; margin-bottom: var(--sp-6); }
+
+.identity-stats {
+  display: grid; grid-template-columns: repeat(3, auto); gap: var(--sp-5);
+  width: fit-content;
+}
+.stat .stat-num {
+  font-size: var(--fs-lg); font-weight: 700; letter-spacing: -0.02em;
+  background: var(--grad-brand);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.stat .stat-label { font-size: var(--fs-xs); color: var(--ink-faint); letter-spacing: 0.1em; text-transform: uppercase; }
+
+/* Portrait — orbital frame */
+.portrait-wrap { position: relative; display: grid; place-items: center; }
+.portrait-orbit {
+  position: relative; width: min(380px, 78vw); aspect-ratio: 1;
+  display: grid; place-items: center;
+}
+.portrait-orbit::before {
+  content: ""; position: absolute; inset: 0; border-radius: 50%;
+  background: conic-gradient(from 0deg, var(--violet), var(--cyan), var(--teal), var(--pink), var(--violet));
+  filter: blur(34px); opacity: 0.35;
+  animation: spin 14s linear infinite;
+}
+.portrait-ring {
+  position: absolute; inset: 4%; border-radius: 50%;
+  border: 1px dashed rgba(124, 108, 255, 0.45);
+  animation: spin 30s linear infinite;
+}
+.portrait-ring::before {
+  content: ""; position: absolute; top: -5px; left: 50%;
+  width: 10px; height: 10px; border-radius: 50%;
+  background: var(--cyan); box-shadow: 0 0 14px var(--cyan);
+}
+.portrait-ring.outer {
+  inset: -5%; border-style: solid; border-color: rgba(255,255,255,0.06);
+  animation: spin 46s linear infinite reverse;
+}
+.portrait-ring.outer::before { background: var(--pink); box-shadow: 0 0 14px var(--pink); width: 7px; height: 7px; }
+.portrait-img {
+  width: 76%; aspect-ratio: 1; border-radius: 50%; overflow: hidden;
+  border: 2px solid rgba(255,255,255,0.14);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.55), var(--glow-violet);
+  position: relative; z-index: 1;
+}
+.portrait-img img { width: 100%; height: 100%; object-fit: cover; }
+
+/* Floating info chips around portrait */
+.float-chip {
+  position: absolute; z-index: 2;
+  padding: 9px 16px; border-radius: 14px;
+  background: rgba(13, 13, 36, 0.75);
+  border: 1px solid var(--stroke-strong);
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  font-size: var(--fs-xs); font-weight: 600; white-space: nowrap;
+  box-shadow: 0 10px 34px rgba(0,0,0,0.4);
+  animation: floaty 6s ease-in-out infinite;
+}
+.float-chip .k { color: var(--cyan); font-family: var(--font-mono); margin-right: 6px; }
+.float-chip.c1 { top: 6%; right: -4%; animation-delay: 0s; }
+.float-chip.c2 { bottom: 14%; left: -10%; animation-delay: 1.6s; }
+.float-chip.c3 { bottom: -3%; right: 6%; animation-delay: 3.1s; }
+@keyframes floaty {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-13px); }
+}
+
+/* Scroll invite */
+.scroll-invite {
+  position: absolute; bottom: clamp(1rem, 4vh, 2.4rem); left: 50%;
+  transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  color: var(--ink-faint); font-family: var(--font-mono);
+  font-size: var(--fs-xs); letter-spacing: 0.28em; text-transform: uppercase;
+}
+.scroll-invite .wheel {
+  width: 22px; height: 36px; border-radius: 12px;
+  border: 1.5px solid var(--ink-faint); position: relative;
+}
+.scroll-invite .wheel::before {
+  content: ""; position: absolute; top: 6px; left: 50%; margin-left: -1.5px;
+  width: 3px; height: 7px; border-radius: 3px; background: var(--cyan);
+  animation: wheel-drop 1.8s var(--ease-out) infinite;
+}
+@keyframes wheel-drop {
+  0% { transform: translateY(0); opacity: 1; }
+  70% { transform: translateY(12px); opacity: 0; }
+  100% { opacity: 0; }
+}
+
+@media (max-width: 900px) {
+  .identity-grid { grid-template-columns: 1fr; gap: var(--sp-5); }
+  .portrait-wrap { order: -1; margin-top: var(--sp-4); }
+  .identity-stats { grid-template-columns: repeat(3, 1fr); width: 100%; gap: var(--sp-3); }
+  .float-chip.c2 { left: -2%; }
+}
+
+/* ------------------------------------------------------------
+   09. MEMORY TIMELINE
+------------------------------------------------------------ */
+.memories { overflow: hidden; }
+.timeline-viewport {
+  position: relative;
+  margin-inline: calc(50% - 50vw); /* full-bleed */
+  padding-inline: max(calc(50vw - var(--container) / 2), 1rem);
+}
+.timeline-track {
+  display: flex; gap: var(--sp-4);
+  overflow-x: auto; padding-block: var(--sp-4) var(--sp-5);
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+  cursor: grab;
+  -webkit-overflow-scrolling: touch;
+}
+.timeline-track::-webkit-scrollbar { display: none; }
+.timeline-track.is-dragging { cursor: grabbing; scroll-snap-type: none; }
+
+.memory-card {
+  position: relative; flex: 0 0 min(340px, 82vw);
+  scroll-snap-align: center;
+  padding: var(--sp-5) var(--sp-4) var(--sp-4);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(160deg, rgba(255,255,255,0.06), rgba(255,255,255,0.015));
+  border: 1px solid var(--stroke);
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  transition: transform var(--dur-med) var(--ease-out), border-color var(--dur-med), box-shadow var(--dur-med);
+  user-select: none;
+}
+.memory-card:hover {
+  transform: translateY(-10px);
+  border-color: rgba(124, 108, 255, 0.5);
+  box-shadow: 0 24px 60px rgba(0,0,0,0.45), var(--glow-violet);
+}
+/* Node on the connecting line */
+.memory-card::before {
+  content: ""; position: absolute; top: -9px; left: var(--sp-4);
+  width: 16px; height: 16px; border-radius: 50%;
+  background: var(--bg-deep);
+  border: 3px solid var(--memory-color, var(--violet));
+  box-shadow: 0 0 16px var(--memory-color, var(--violet));
+}
+.memory-year {
+  font-family: var(--font-mono); font-size: var(--fs-lg); font-weight: 700;
+  color: var(--memory-color, var(--violet)); letter-spacing: -0.02em;
+  display: block; margin-bottom: var(--sp-2);
+}
+.memory-phase {
+  font-size: var(--fs-xs); font-family: var(--font-mono); letter-spacing: 0.2em;
+  text-transform: uppercase; color: var(--ink-faint); display: block; margin-bottom: var(--sp-2);
+}
+.memory-card h3 { font-size: var(--fs-md); margin-bottom: var(--sp-2); }
+.memory-card p { color: var(--ink-muted); font-size: var(--fs-sm); }
+.memory-card .memory-emo {
+  position: absolute; top: var(--sp-4); right: var(--sp-4);
+  font-size: 1.5rem; filter: grayscale(0.2);
+  transition: transform var(--dur-fast) var(--ease-spring);
+}
+.memory-card:hover .memory-emo { transform: scale(1.3) rotate(-8deg); }
+
+/* Connecting gradient line across the track */
+.timeline-line {
+  position: absolute; top: calc(var(--sp-4) - 2px); left: 0; right: 0; height: 2px;
+  background: linear-gradient(90deg, transparent, var(--violet) 12%, var(--cyan) 55%, var(--teal) 88%, transparent);
+  opacity: 0.55; pointer-events: none;
+}
+
+/* Track progress + controls */
+.timeline-foot {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--sp-4);
+  margin-top: var(--sp-2);
+}
+.timeline-progress {
+  flex: 1; height: 3px; border-radius: 3px; overflow: hidden;
+  background: rgba(255,255,255,0.07); max-width: 380px;
+}
+.timeline-progress span {
+  display: block; height: 100%; width: 0%;
+  background: var(--grad-brand); border-radius: 3px;
+  transition: width 0.2s linear;
+}
+.timeline-nav { display: flex; gap: 10px; }
+.timeline-nav button {
+  width: 46px; height: 46px; border-radius: 50%;
+  display: grid; place-items: center; font-size: 1.15rem;
+  border: 1px solid var(--stroke-strong); background: var(--glass); color: var(--ink-soft);
+  transition: all var(--dur-fast) var(--ease-out);
+}
+.timeline-nav button:hover {
+  border-color: var(--violet); color: #fff;
+  background: rgba(124, 108, 255, 0.2); transform: translateY(-2px);
+}
+.timeline-hint { font-family: var(--font-mono); font-size: var(--fs-xs); color: var(--ink-faint); letter-spacing: 0.12em; }
+@media (max-width: 700px) { .timeline-hint { display: none; } }
+
+/* ------------------------------------------------------------
+   10. PROJECT UNIVERSE
+------------------------------------------------------------ */
+.universe-space {
+  position: relative; min-height: clamp(560px, 78vh, 780px);
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--stroke);
+  background:
+    radial-gradient(40rem 26rem at 70% 20%, rgba(124, 108, 255, 0.09), transparent 60%),
+    radial-gradient(30rem 22rem at 20% 80%, rgba(76, 201, 240, 0.07), transparent 60%),
+    rgba(8, 8, 26, 0.4);
+  overflow: hidden;
+}
+/* Dust stars inside the universe box */
+.universe-space::before {
+  content: ""; position: absolute; inset: 0; opacity: 0.6;
+  background-image:
+    radial-gradient(1.5px 1.5px at 12% 22%, rgba(255,255,255,0.7), transparent 100%),
+    radial-gradient(1px 1px at 34% 68%, rgba(255,255,255,0.5), transparent 100%),
+    radial-gradient(1.5px 1.5px at 58% 12%, rgba(255,255,255,0.6), transparent 100%),
+    radial-gradient(1px 1px at 76% 48%, rgba(255,255,255,0.5), transparent 100%),
+    radial-gradient(1.5px 1.5px at 88% 82%, rgba(255,255,255,0.6), transparent 100%),
+    radial-gradient(1px 1px at 46% 88%, rgba(255,255,255,0.4), transparent 100%),
+    radial-gradient(1px 1px at 8% 55%, rgba(255,255,255,0.45), transparent 100%),
+    radial-gradient(1.2px 1.2px at 66% 72%, rgba(255,255,255,0.55), transparent 100%);
+}
+.planet-system {
+  position: absolute;
+  width: var(--size); height: var(--size);
+  top: var(--y); left: var(--x);
+  animation: floaty var(--float-dur, 7s) ease-in-out infinite;
+  animation-delay: var(--float-delay, 0s);
+  will-change: transform;
+}
+.planet {
+  position: relative; width: 100%; height: 100%;
+  display: grid; place-items: center;
+  transition: transform var(--dur-med) var(--ease-spring), filter var(--dur-med);
+}
+.planet:hover, .planet:focus-visible { transform: scale(1.12); filter: brightness(1.2); }
+.planet-body {
+  width: 100%; height: 100%; border-radius: 50%;
+  background:
+    radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.5), transparent 42%),
+    radial-gradient(circle at 68% 74%, rgba(0, 0, 0, 0.5), transparent 55%),
+    var(--planet-grad);
+  box-shadow:
+    inset -12px -14px 34px rgba(0, 0, 0, 0.6),
+    0 0 44px var(--planet-glow);
+}
+.planet-ring-orbit {
+  position: absolute; inset: -22%;
+  border-radius: 50%;
+  border: 1.5px solid var(--planet-glow);
+  opacity: 0.55;
+  transform: rotateX(72deg);
+  pointer-events: none;
+}
+.planet-label {
+  position: absolute; top: calc(100% + 14px); left: 50%; transform: translateX(-50%);
+  text-align: center; white-space: nowrap; pointer-events: none;
+}
+.planet-label strong { display: block; font-size: var(--fs-sm); font-weight: 700; letter-spacing: 0.01em; }
+.planet-label small { font-family: var(--font-mono); font-size: var(--fs-xs); color: var(--ink-muted); }
+.planet-pulse {
+  position: absolute; inset: -8%; border-radius: 50%;
+  border: 1px solid var(--planet-glow); opacity: 0;
+  animation: orb-ring 3s var(--ease-out) infinite;
+  animation-delay: var(--float-delay, 0s);
+  pointer-events: none;
+}
+
+.universe-legend {
+  position: absolute; bottom: var(--sp-4); left: var(--sp-4);
+  font-family: var(--font-mono); font-size: var(--fs-xs); color: var(--ink-faint);
+  letter-spacing: 0.15em; display: flex; align-items: center; gap: 10px;
+}
+.universe-legend::before {
+  content: ""; width: 8px; height: 8px; border-radius: 50%;
+  background: var(--cyan); box-shadow: 0 0 10px var(--cyan);
+  animation: orb-pulse 2s infinite;
+}
+
+/* Small screens — planets become a constellation grid */
+@media (max-width: 760px) {
+  .universe-space { min-height: 0; padding: var(--sp-4); display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-5) var(--sp-3); padding-bottom: var(--sp-6); }
+  .planet-system { position: static; width: 100%; height: auto; aspect-ratio: 1; max-width: 150px; margin-inline: auto; }
+  .planet-label { white-space: normal; width: 130%; left: 50%; }
+  .universe-legend { display: none; }
+}
+
+/* Project detail modal */
+.project-modal {
+  position: fixed; inset: 0; z-index: 230;
+  display: grid; place-items: center; padding: var(--sp-4);
+  visibility: hidden;
+}
+.project-modal.is-open { visibility: visible; }
+.project-modal-backdrop {
+  position: absolute; inset: 0;
+  background: rgba(4, 4, 14, 0.7);
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  opacity: 0; transition: opacity 0.45s var(--ease-out);
+}
+.project-modal.is-open .project-modal-backdrop { opacity: 1; }
+.project-modal-card {
+  position: relative; width: min(760px, 100%); max-height: min(84vh, 820px);
+  overflow-y: auto; overscroll-behavior: contain;
+  border-radius: var(--radius-xl);
+  background: linear-gradient(170deg, rgba(22, 22, 52, 0.92), rgba(10, 10, 28, 0.94));
+  border: 1px solid var(--stroke-strong);
+  padding: var(--sp-6) var(--sp-5) var(--sp-5);
+  opacity: 0; transform: scale(0.86) translateY(30px);
+  transition: opacity 0.5s var(--ease-out), transform 0.55s var(--ease-spring);
+  box-shadow: 0 40px 120px rgba(0,0,0,0.6), 0 0 90px var(--modal-glow, rgba(124, 108, 255, 0.25));
+  scrollbar-width: thin; scrollbar-color: var(--violet) transparent;
+}
+.project-modal.is-open .project-modal-card { opacity: 1; transform: none; }
+.project-modal-close {
+  position: absolute; top: var(--sp-3); right: var(--sp-3);
+  width: 44px; height: 44px; border-radius: 50%; font-size: 1.1rem;
+  display: grid; place-items: center;
+  background: var(--glass-strong); border: 1px solid var(--stroke);
+  color: var(--ink-soft);
+  transition: all var(--dur-fast) var(--ease-out);
+}
+.project-modal-close:hover { color: #fff; transform: rotate(90deg); border-color: var(--pink); }
+.pm-orbit-tag {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: var(--font-mono); font-size: var(--fs-xs); letter-spacing: 0.22em;
+  text-transform: uppercase; color: var(--modal-accent, var(--cyan)); margin-bottom: var(--sp-3);
+}
+.pm-orbit-tag::before {
+  content: ""; width: 14px; height: 14px; border-radius: 50%;
+  background: var(--modal-accent, var(--cyan)); box-shadow: 0 0 12px var(--modal-accent, var(--cyan));
+}
+.pm-title { font-size: var(--fs-xl); margin-bottom: var(--sp-2); }
+.pm-tagline { color: var(--ink-muted); margin-bottom: var(--sp-4); font-size: var(--fs-md); }
+.pm-section { margin-bottom: var(--sp-4); }
+.pm-section h4 {
+  font-family: var(--font-mono); font-size: var(--fs-xs); letter-spacing: 0.24em;
+  text-transform: uppercase; color: var(--ink-faint); margin-bottom: var(--sp-2);
+  display: flex; align-items: center; gap: 10px;
+}
+.pm-section h4::after { content: ""; flex: 1; height: 1px; background: var(--stroke); }
+.pm-section p { color: var(--ink-soft); font-size: var(--fs-sm); }
+.pm-tech { display: flex; flex-wrap: wrap; gap: 8px; }
+.pm-results { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: var(--sp-3); }
+.pm-result {
+  padding: var(--sp-3); border-radius: var(--radius-md); text-align: center;
+  background: var(--glass); border: 1px solid var(--stroke);
+}
+.pm-result strong {
+  display: block; font-size: var(--fs-lg); font-weight: 700;
+  color: var(--modal-accent, var(--cyan));
+}
+.pm-result span { font-size: var(--fs-xs); color: var(--ink-muted); }
+
+/* ------------------------------------------------------------
+   11. SKILL CONSTELLATION
+------------------------------------------------------------ */
+.constellation-wrap {
+  position: relative;
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--stroke);
+  background: rgba(8, 8, 26, 0.4);
+  overflow: hidden;
+}
+#constellation-canvas { display: block; width: 100%; height: clamp(420px, 62vh, 620px); cursor: crosshair; }
+.constellation-tooltip {
+  position: absolute; z-index: 5; pointer-events: none;
+  padding: 12px 16px; border-radius: var(--radius-md);
+  background: rgba(13, 13, 36, 0.92);
+  border: 1px solid var(--stroke-strong);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 14px 44px rgba(0,0,0,0.5);
+  opacity: 0; transform: translateY(8px) scale(0.94);
+  transition: opacity 0.25s var(--ease-out), transform 0.25s var(--ease-out);
+  max-width: 240px;
+}
+.constellation-tooltip.is-visible { opacity: 1; transform: none; }
+.constellation-tooltip .ct-name { font-weight: 700; font-size: var(--fs-sm); display: flex; align-items: center; gap: 8px; }
+.constellation-tooltip .ct-dot { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+.constellation-tooltip .ct-meta { font-family: var(--font-mono); font-size: var(--fs-xs); color: var(--ink-muted); margin-top: 2px; }
+.constellation-tooltip .ct-desc { font-size: var(--fs-xs); color: var(--ink-soft); margin-top: 6px; }
+
+.constellation-legend {
+  display: flex; flex-wrap: wrap; gap: 10px;
+  margin-top: var(--sp-4);
+}
+.legend-btn {
+  display: inline-flex; align-items: center; gap: 9px;
+  padding: 9px 18px; border-radius: 100px;
+  font-size: var(--fs-xs); font-weight: 600; letter-spacing: 0.06em;
+  color: var(--ink-muted);
+  background: var(--glass); border: 1px solid var(--stroke);
+  transition: all var(--dur-fast) var(--ease-out);
+}
+.legend-btn .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--c); box-shadow: 0 0 9px var(--c); }
+.legend-btn:hover { color: var(--ink); transform: translateY(-2px); border-color: var(--c); }
+.legend-btn.is-active {
+  color: var(--ink); border-color: var(--c);
+  background: color-mix(in srgb, var(--c) 14%, transparent);
+}
+
+/* ------------------------------------------------------------
+   12. THOUGHT LAB
+------------------------------------------------------------ */
+.lab-board {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(min(270px, 100%), 1fr));
+  gap: var(--sp-4);
+}
+.note {
+  position: relative;
+  padding: var(--sp-5) var(--sp-4) var(--sp-4);
+  border-radius: 4px 4px var(--radius-md) 4px;
+  background: linear-gradient(160deg, color-mix(in srgb, var(--note-c) 13%, #12122c), color-mix(in srgb, var(--note-c) 5%, #0b0b20));
+  border: 1px solid color-mix(in srgb, var(--note-c) 30%, transparent);
+  rotate: var(--tilt, -1.5deg);
+  transition: rotate var(--dur-med) var(--ease-spring), transform var(--dur-med) var(--ease-spring), box-shadow var(--dur-med);
+  transform-style: preserve-3d;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.35);
+}
+.note:nth-child(3n)   { --tilt: 1.8deg; }
+.note:nth-child(3n+1) { --tilt: -1.6deg; }
+.note:nth-child(4n)   { --tilt: 0.9deg; }
+.note:hover {
+  rotate: 0deg; transform: translateY(-10px) scale(1.02);
+  box-shadow: 0 28px 60px rgba(0,0,0,0.5), 0 0 44px color-mix(in srgb, var(--note-c) 26%, transparent);
+  z-index: 2;
+}
+/* Pushpin */
+.note::before {
+  content: ""; position: absolute; top: 12px; left: 50%; margin-left: -7px;
+  width: 14px; height: 14px; border-radius: 50%;
+  background: radial-gradient(circle at 34% 30%, #fff, var(--note-c) 55%, color-mix(in srgb, var(--note-c) 55%, #000));
+  box-shadow: 0 3px 8px rgba(0,0,0,0.55);
+}
+.note-kind {
+  display: inline-block; margin-bottom: var(--sp-2);
+  font-family: var(--font-mono); font-size: var(--fs-xs); font-weight: 700;
+  letter-spacing: 0.24em; text-transform: uppercase;
+  color: var(--note-c);
+}
+.note h3 { font-size: var(--fs-base); margin-bottom: var(--sp-2); line-height: 1.35; }
+.note p { font-size: var(--fs-sm); color: var(--ink-muted); }
+.note-date {
+  display: block; margin-top: var(--sp-3);
+  font-family: var(--font-mono); font-size: var(--fs-xs); color: var(--ink-faint);
+}
+
+/* ------------------------------------------------------------
+   13. ACHIEVEMENT VAULT
+------------------------------------------------------------ */
+.vault-scene {
+  position: relative;
+  perspective: 1800px;
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--stroke);
+  background: rgba(8, 8, 26, 0.45);
+  min-height: clamp(520px, 70vh, 720px);
+  overflow: hidden;
+  display: grid; place-items: center;
+}
+/* Interior — hidden treasures */
+.vault-interior {
+  position: absolute; inset: 0;
+  padding: var(--sp-5);
+  display: grid; place-content: center;
+  background:
+    radial-gradient(32rem 24rem at 50% 30%, rgba(251, 191, 36, 0.07), transparent 65%),
+    rgba(6, 6, 18, 0.7);
+}
+.vault-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr));
+  gap: var(--sp-3); width: min(980px, 100%);
+}
+.vault-item {
+  padding: var(--sp-4); border-radius: var(--radius-md);
+  background: var(--glass); border: 1px solid var(--stroke);
+  opacity: 0; transform: translateY(40px) scale(0.92);
+  transition: opacity 0.7s var(--ease-out), transform 0.7s var(--ease-spring), border-color 0.3s, box-shadow 0.3s;
+  transition-delay: var(--vault-delay, 0s);
+}
+.vault-scene.is-open .vault-item { opacity: 1; transform: none; }
+.vault-item:hover { border-color: rgba(251, 191, 36, 0.5); box-shadow: 0 0 34px rgba(251, 191, 36, 0.12); }
+.vault-item .vi-icon { font-size: 1.7rem; margin-bottom: var(--sp-2); display: block; }
+.vault-item .vi-kind {
+  font-family: var(--font-mono); font-size: var(--fs-xs); letter-spacing: 0.22em;
+  text-transform: uppercase; color: var(--amber); display: block; margin-bottom: 6px;
+}
+.vault-item h3 { font-size: var(--fs-sm); margin-bottom: 5px; }
+.vault-item p { font-size: var(--fs-xs); color: var(--ink-muted); }
+
+/* The door itself */
+.vault-door {
+  position: absolute; inset: 0; z-index: 4;
+  transform-origin: left center;
+  transition: transform 1.6s cubic-bezier(0.6, 0, 0.2, 1) 0.9s;
+  transform-style: preserve-3d;
+  display: grid; place-items: center;
+  background:
+    radial-gradient(60rem 40rem at 50% 40%, rgba(60, 60, 110, 0.35), transparent 70%),
+    linear-gradient(160deg, #171732, #0b0b20 60%, #12122a);
+  backface-visibility: hidden;
+  cursor: pointer;
+}
+.vault-scene.is-open .vault-door {
+  transform: rotateY(-108deg);
+  pointer-events: none;
+}
+/* Rivets around the door edges */
+.vault-door::before {
+  content: ""; position: absolute; inset: 18px; border-radius: var(--radius-lg);
+  border: 1px solid rgba(255,255,255,0.09);
+  background-image: radial-gradient(circle 4px at 20px 20px, rgba(255,255,255,0.25) 45%, transparent 50%),
+                    radial-gradient(circle 4px at calc(100% - 20px) 20px, rgba(255,255,255,0.25) 45%, transparent 50%),
+                    radial-gradient(circle 4px at 20px calc(100% - 20px), rgba(255,255,255,0.25) 45%, transparent 50%),
+                    radial-gradient(circle 4px at calc(100% - 20px) calc(100% - 20px), rgba(255,255,255,0.25) 45%, transparent 50%);
+}
+.vault-mech { text-align: center; position: relative; z-index: 2; }
+.vault-wheel {
+  position: relative; width: clamp(150px, 24vw, 210px); aspect-ratio: 1;
+  margin: 0 auto var(--sp-4); border-radius: 50%;
+  background:
+    radial-gradient(circle at 34% 30%, rgba(255,255,255,0.12), transparent 55%),
+    conic-gradient(from 30deg, #23234a, #101028, #23234a, #101028, #23234a);
+  border: 3px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.6), inset 0 0 30px rgba(0,0,0,0.6), 0 0 60px rgba(124, 108, 255, 0.12);
+  transition: transform 1.4s cubic-bezier(0.55, 0, 0.3, 1.15);
+  display: grid; place-items: center;
+}
+.vault-scene.is-open .vault-wheel { transform: rotate(720deg); }
+/* Wheel spokes */
+.vault-wheel .spoke {
+  position: absolute; width: 82%; height: 9px; border-radius: 9px;
+  background: linear-gradient(90deg, #34346a, #4a4a8f, #34346a);
+  box-shadow: 0 2px 6px rgba(0,0,0,0.5);
+}
+.vault-wheel .spoke:nth-child(2) { transform: rotate(60deg); }
+.vault-wheel .spoke:nth-child(3) { transform: rotate(120deg); }
+.vault-wheel .hub {
+  width: 34%; aspect-ratio: 1; border-radius: 50%; position: relative; z-index: 1;
+  background: radial-gradient(circle at 36% 30%, #5b5bb0, #22224a 70%);
+  border: 2px solid rgba(255,255,255,0.15);
+  box-shadow: 0 0 26px rgba(124, 108, 255, 0.4);
+  display: grid; place-items: center;
+  font-size: 1.3rem;
+}
+.vault-status {
+  font-family: var(--font-mono); font-size: var(--fs-xs);
+  letter-spacing: 0.3em; text-transform: uppercase; color: var(--amber);
+  margin-bottom: var(--sp-3);
+  display: inline-flex; align-items: center; gap: 10px;
+}
+.vault-status::before {
+  content: ""; width: 8px; height: 8px; border-radius: 50%;
+  background: var(--pink); box-shadow: 0 0 10px var(--pink);
+  animation: orb-pulse 1.4s infinite;
+}
+.vault-scene.is-open .vault-status::before { background: var(--green); box-shadow: 0 0 10px var(--green); }
+.vault-open-btn { margin-top: var(--sp-2); }
+
+/* Light sweep when the door opens */
+.vault-lightsweep {
+  position: absolute; inset: 0; z-index: 3; pointer-events: none;
+  background: linear-gradient(100deg, transparent 30%, rgba(251, 191, 36, 0.14) 50%, transparent 70%);
+  opacity: 0; transform: translateX(-100%);
+}
+.vault-scene.is-open .vault-lightsweep { animation: sweep 1.4s var(--ease-out) 1.4s forwards; }
+@keyframes sweep {
+  0% { opacity: 1; transform: translateX(-100%); }
+  100% { opacity: 0; transform: translateX(100%); }
+}
+
+/* ------------------------------------------------------------
+   14. FUTURE ROADMAP
+------------------------------------------------------------ */
+.roadmap-track { position: relative; padding-block: var(--sp-4); }
+.road-line {
+  position: absolute; top: 0; bottom: 0; left: 50%;
+  width: 2px; margin-left: -1px;
+  background: rgba(255,255,255,0.07);
+  border-radius: 2px; overflow: hidden;
+}
+.road-line-fill {
+  display: block; width: 100%; height: 0%;
+  background: linear-gradient(180deg, var(--violet), var(--cyan), var(--teal));
+  box-shadow: 0 0 18px rgba(124, 108, 255, 0.6);
+}
+.road-stop {
+  position: relative; width: calc(50% - var(--sp-5));
+  margin-bottom: var(--sp-5);
+  padding: var(--sp-4);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(160deg, rgba(255,255,255,0.055), rgba(255,255,255,0.015));
+  border: 1px solid var(--stroke);
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  transition: border-color 0.4s, box-shadow 0.4s;
+}
+.road-stop:hover { border-color: rgba(76, 201, 240, 0.45); box-shadow: var(--glow-cyan); }
+.road-stop:nth-child(odd)  { margin-right: auto; text-align: right; }
+.road-stop:nth-child(even) { margin-left: auto; }
+/* Node dot on the spine */
+.road-stop::before {
+  content: ""; position: absolute; top: var(--sp-4);
+  width: 15px; height: 15px; border-radius: 50%;
+  background: var(--bg-deep); border: 3px solid var(--stop-c, var(--cyan));
+  box-shadow: 0 0 16px var(--stop-c, var(--cyan)); z-index: 1;
+}
+.road-stop:nth-child(odd)::before  { right: calc(-1 * var(--sp-5) - 8px); }
+.road-stop:nth-child(even)::before { left: calc(-1 * var(--sp-5) - 8px); }
+/* Connector line to spine */
+.road-stop::after {
+  content: ""; position: absolute; top: calc(var(--sp-4) + 6px); width: var(--sp-5); height: 1px;
+  background: linear-gradient(90deg, var(--stop-c, var(--cyan)), transparent);
+  opacity: 0.5;
+}
+.road-stop:nth-child(odd)::after  { right: calc(-1 * var(--sp-5)); transform: scaleX(-1); }
+.road-stop:nth-child(even)::after { left: calc(-1 * var(--sp-5)); }
+.road-when {
+  display: inline-block; padding: 4px 13px; border-radius: 100px; margin-bottom: var(--sp-2);
+  font-family: var(--font-mono); font-size: var(--fs-xs); letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--stop-c, var(--cyan));
+  background: color-mix(in srgb, var(--stop-c, var(--cyan)) 12%, transparent);
+  border: 1px solid color-mix(in srgb, var(--stop-c, var(--cyan)) 35%, transparent);
+}
+.road-stop h3 { font-size: var(--fs-md); margin-bottom: var(--sp-2); }
+.road-stop p { color: var(--ink-muted); font-size: var(--fs-sm); }
+.road-stop .road-tags { margin-top: var(--sp-3); display: flex; gap: 7px; flex-wrap: wrap; }
+.road-stop:nth-child(odd) .road-tags { justify-content: flex-end; }
+
+@media (max-width: 780px) {
+  .road-line { left: 10px; }
+  .road-stop, .road-stop:nth-child(odd) {
+    width: calc(100% - var(--sp-5) - 10px);
+    margin-left: auto; margin-right: 0; text-align: left;
+  }
+  .road-stop:nth-child(odd)::before, .road-stop:nth-child(even)::before { left: calc(-1 * var(--sp-5) + 4px); right: auto; }
+  .road-stop:nth-child(odd)::after, .road-stop:nth-child(even)::after { left: calc(-1 * var(--sp-5) + 12px); right: auto; transform: none; }
+  .road-stop:nth-child(odd) .road-tags { justify-content: flex-start; }
+}
+
+/* ------------------------------------------------------------
+   15. COMMUNICATION TERMINAL
+------------------------------------------------------------ */
+.terminal-grid {
+  display: grid; grid-template-columns: 0.9fr 1.1fr; gap: var(--sp-5);
+  align-items: start;
+}
+.contact-cards { display: grid; gap: var(--sp-3); }
+.contact-card {
+  display: flex; align-items: center; gap: var(--sp-3);
+  padding: var(--sp-3) var(--sp-4);
+  border-radius: var(--radius-md);
+  background: var(--glass); border: 1px solid var(--stroke);
+  transition: all var(--dur-fast) var(--ease-out);
+}
+.contact-card:hover {
+  transform: translateX(8px);
+  border-color: rgba(124, 108, 255, 0.5);
+  background: var(--glass-strong);
+}
+.contact-card .cc-icon {
+  width: 44px; height: 44px; border-radius: 12px; flex: none;
+  display: grid; place-items: center; font-size: 1.15rem;
+  background: rgba(124, 108, 255, 0.14); border: 1px solid rgba(124, 108, 255, 0.3);
+}
+.contact-card strong { display: block; font-size: var(--fs-sm); }
+.contact-card span { font-family: var(--font-mono); font-size: var(--fs-xs); color: var(--ink-muted); }
+
+.terminal {
+  border-radius: var(--radius-lg); overflow: hidden;
+  border: 1px solid var(--stroke-strong);
+  background: rgba(5, 5, 15, 0.85);
+  box-shadow: 0 30px 80px rgba(0,0,0,0.55), 0 0 60px rgba(76, 201, 240, 0.06);
+  font-family: var(--font-mono); font-size: var(--fs-sm);
+}
+.terminal-bar {
+  display: flex; align-items: center; gap: 8px;
+  padding: 13px 18px;
+  background: rgba(255,255,255,0.045);
+  border-bottom: 1px solid var(--stroke);
+}
+.terminal-bar .t-dot { width: 12px; height: 12px; border-radius: 50%; }
+.terminal-bar .t-dot.red { background: #ff5f57; } .terminal-bar .t-dot.yel { background: #febc2e; } .terminal-bar .t-dot.grn { background: #28c840; }
+.terminal-bar .t-title { margin-left: 10px; font-size: var(--fs-xs); color: var(--ink-muted); letter-spacing: 0.06em; }
+.terminal-body {
+  height: clamp(340px, 44vh, 440px);
+  padding: var(--sp-4); overflow-y: auto;
+  scrollbar-width: thin; scrollbar-color: rgba(124,108,255,0.5) transparent;
+  cursor: text;
+}
+.terminal-body .t-line { margin-bottom: 6px; word-break: break-word; white-space: pre-wrap; line-height: 1.55; }
+.t-line.sys   { color: var(--ink-muted); }
+.t-line.ok    { color: var(--green); }
+.t-line.warn  { color: var(--amber); }
+.t-line.accent{ color: var(--cyan); }
+.t-line.user  { color: var(--ink); }
+.t-line .t-prompt { color: var(--violet); font-weight: 600; }
+.t-line a { color: var(--cyan); text-decoration: underline; text-underline-offset: 3px; }
+.terminal-input-row {
+  display: flex; align-items: center; gap: 10px;
+  padding: 14px var(--sp-4);
+  border-top: 1px solid var(--stroke);
+  background: rgba(255,255,255,0.02);
+}
+.terminal-input-row .t-prompt { color: var(--violet); font-weight: 600; white-space: nowrap; }
+#terminal-input {
+  flex: 1; background: transparent; border: none; outline: none;
+  color: var(--ink); font: inherit; caret-color: var(--cyan);
+}
+#terminal-input::placeholder { color: var(--ink-faint); }
+
+@media (max-width: 860px) {
+  .terminal-grid { grid-template-columns: 1fr; }
+}
+
+/* ------------------------------------------------------------
+   16. FOOTER
+------------------------------------------------------------ */
+.footer {
+  position: relative; z-index: 1;
+  padding: var(--sp-6) 0 var(--sp-5);
+  border-top: 1px solid var(--stroke);
+  background: linear-gradient(180deg, transparent, rgba(124, 108, 255, 0.05));
+}
+.footer-inner {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: var(--sp-4); flex-wrap: wrap;
+}
+.footer-quote { font-size: var(--fs-sm); color: var(--ink-muted); font-style: italic; max-width: 44ch; }
+.footer-meta { font-family: var(--font-mono); font-size: var(--fs-xs); color: var(--ink-faint); text-align: right; }
+.footer-meta a { color: var(--cyan); }
+.footer-top {
+  width: 48px; height: 48px; border-radius: 50%;
+  display: grid; place-items: center; font-size: 1.1rem;
+  border: 1px solid var(--stroke-strong); background: var(--glass); color: var(--ink-soft);
+  transition: all var(--dur-fast) var(--ease-out);
+}
+.footer-top:hover { transform: translateY(-5px); border-color: var(--cyan); color: #fff; box-shadow: var(--glow-cyan); }
+
+/* ------------------------------------------------------------
+   17. MOTION & ACCESSIBILITY
+------------------------------------------------------------ */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  [data-reveal] { opacity: 1; transform: none; }
+  .cursor-dot, .cursor-ring, .grain { display: none; }
+}
+</style>
+</head>
+
+<body class="is-locked">
+
+<a class="skip-link" href="#identity">Skip to content</a>
+
+<!-- Ambient layers -->
+<div class="ambient" aria-hidden="true"></div>
+<canvas id="space-canvas" aria-hidden="true"></canvas>
+<div class="grain" aria-hidden="true"></div>
+
+<!-- Custom cursor -->
+<div class="cursor-dot" aria-hidden="true"></div>
+<div class="cursor-ring" aria-hidden="true"></div>
+
+<!-- Scroll progress -->
+<div class="scroll-progress" aria-hidden="true"><span id="scroll-progress-fill"></span></div>
+
+<!-- ============================================================
+     LOADER — the palace boots up
+============================================================ -->
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="loader-core">
+    <div class="loader-orb"></div>
+    <p class="loader-label">Mind Palace OS</p>
+    <div class="loader-bar"><span id="loader-fill"></span></div>
+    <p class="loader-status" id="loader-status">initializing memory core…</p>
+  </div>
+</div>
+
+<!-- ============================================================
+     GATEWAY — Arrival Experience
+============================================================ -->
+<div class="gateway" id="gateway" role="dialog" aria-label="Entrance to the Mind Palace">
+  <div class="portal" aria-hidden="true">
+    <div class="portal-ring r1"></div>
+    <div class="portal-ring r2"></div>
+    <div class="portal-ring r3"></div>
+  </div>
+  <div class="gateway-flash" aria-hidden="true"></div>
+
+  <div class="gateway-inner">
+    <p class="gateway-eyebrow">Neural link established · 2026</p>
+    <h1 class="gateway-statement" aria-label="Every project begins as a thought. Welcome inside mine.">
+      <span class="word" style="animation-delay:0.35s">Every</span>
+      <span class="word" style="animation-delay:0.45s">project</span>
+      <span class="word" style="animation-delay:0.55s">begins</span>
+      <span class="word" style="animation-delay:0.65s">as</span>
+      <span class="word" style="animation-delay:0.75s">a</span>
+      <span class="word glow" style="animation-delay:0.85s">thought.</span><br />
+      <span class="word" style="animation-delay:1.05s">Welcome</span>
+      <span class="word" style="animation-delay:1.15s">inside</span>
+      <span class="word glow" style="animation-delay:1.25s">mine.</span>
+    </h1>
+    <p class="gateway-sub">The Digital Mind Palace of Gokul Suresh</p>
+    <div class="gateway-cta">
+      <button class="btn btn-primary" id="enter-btn" data-magnetic>
+        Enter the Mind Palace <span class="arrow">→</span>
+      </button>
+    </div>
+    <p class="gateway-hint">press <kbd>Enter</kbd> to step inside</p>
+  </div>
+</div>
+
+<!-- ============================================================
+     NAVIGATION
+============================================================ -->
+<nav class="nav" id="nav" aria-label="Palace navigation">
+  <a class="nav-brand" href="#identity">
+    <span class="nav-brand-orb" aria-hidden="true"></span> GS<span style="color:var(--ink-faint)">.palace</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#memories">Memories</a></li>
+    <li><a href="#universe">Universe</a></li>
+    <li><a href="#constellation">Skills</a></li>
+    <li><a href="#lab">Lab</a></li>
+    <li><a href="#vault">Vault</a></li>
+    <li><a href="#roadmap">Roadmap</a></li>
+    <li><a href="#contact">Transmit</a></li>
+  </ul>
+  <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu" aria-expanded="false"><span></span></button>
+</nav>
+
+<div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+  <ul>
+    <li><a href="#memories"><span class="m-index">01</span>Memories</a></li>
+    <li><a href="#universe"><span class="m-index">02</span>Universe</a></li>
+    <li><a href="#constellation"><span class="m-index">03</span>Skills</a></li>
+    <li><a href="#lab"><span class="m-index">04</span>Thought Lab</a></li>
+    <li><a href="#vault"><span class="m-index">05</span>Vault</a></li>
+    <li><a href="#roadmap"><span class="m-index">06</span>Roadmap</a></li>
+    <li><a href="#contact"><span class="m-index">07</span>Transmit</a></li>
+  </ul>
+</div>
+
+<main id="palace">
+
+  <!-- ============================================================
+       IDENTITY CHAMBER — who lives here
+  ============================================================ -->
+  <header class="chamber identity container" id="identity">
+    <div class="identity-grid">
+      <div>
+        <p class="identity-tag" data-reveal>Currently open to new orbits</p>
+        <h1 class="identity-name" data-reveal style="--reveal-delay:0.08s">
+          Gokul <span class="surname">Suresh</span>
+        </h1>
+        <p class="identity-role" data-reveal style="--reveal-delay:0.16s">
+          I architect <span class="swap" id="role-swap">digital experiences</span>
+        </p>
+        <p class="identity-bio" data-reveal style="--reveal-delay:0.24s">
+          Full-stack engineer and product designer from Kochi, India. For the past six
+          years I've turned fuzzy ideas into products people rely on daily — from
+          real-time analytics platforms to design systems used across continents.
+          This palace is a map of how I think. Wander freely.
+        </p>
+        <div class="identity-actions" data-reveal style="--reveal-delay:0.32s">
+          <a href="#universe" class="btn btn-primary" data-magnetic>Explore the Universe <span class="arrow">↓</span></a>
+          <a href="#contact" class="btn btn-ghost" data-magnetic>Open a channel</a>
+        </div>
+        <div class="identity-stats" data-reveal style="--reveal-delay:0.4s">
+          <div class="stat"><span class="stat-num" data-count="6">0</span><span class="stat-num">+</span><br /><span class="stat-label">Years crafting</span></div>
+          <div class="stat"><span class="stat-num" data-count="32">0</span><br /><span class="stat-label">Products shipped</span></div>
+          <div class="stat"><span class="stat-num" data-count="140">0</span><span class="stat-num">k</span><br /><span class="stat-label">Users reached</span></div>
+        </div>
+      </div>
+
+      <div class="portrait-wrap" data-reveal="scale" style="--reveal-delay:0.2s">
+        <div class="portrait-orbit" data-parallax="0.4">
+          <div class="portrait-ring outer" aria-hidden="true"></div>
+          <div class="portrait-ring" aria-hidden="true"></div>
+          <div class="portrait-img">
+            <img src="assets/IMG_20260504_002249%201.png" alt="Portrait of Gokul Suresh" width="380" height="380" />
+          </div>
+          <div class="float-chip c1" aria-hidden="true"><span class="k">role:</span>Design Engineer</div>
+          <div class="float-chip c2" aria-hidden="true"><span class="k">base:</span>Kochi, IN 🌴</div>
+          <div class="float-chip c3" aria-hidden="true"><span class="k">status:</span>building</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="scroll-invite" aria-hidden="true">
+      <div class="wheel"></div>
+      descend
+    </div>
+  </header>
+
+  <!-- ============================================================
+       MEMORY TIMELINE — the corridor of memories
+  ============================================================ -->
+  <section class="chamber memories container" id="memories" aria-label="Memory timeline">
+    <div class="chamber-head" data-reveal>
+      <p class="eyebrow">Chamber 01 · Memory Corridor</p>
+      <h2 class="chamber-title">Every mind is built from <span class="accent">moments</span></h2>
+      <p class="chamber-desc">
+        Walk the corridor. Each memory node holds a moment that rewired how I build.
+        Drag, scroll or use the arrows to travel through time.
+      </p>
+    </div>
+
+    <div class="timeline-viewport" data-reveal style="--reveal-delay:0.15s">
+      <div class="timeline-line" aria-hidden="true"></div>
+      <div class="timeline-track" id="timeline-track" tabindex="0" aria-label="Scrollable memory timeline">
+
+        <article class="memory-card" style="--memory-color:#7c6cff" data-tilt>
+          <span class="memory-emo" aria-hidden="true">⚡</span>
+          <span class="memory-year">2015</span>
+          <span class="memory-phase">The first spark</span>
+          <h3>Hello, World — at 2 AM</h3>
+          <p>A borrowed laptop, a flickering tube light, and a Python script that printed my name. It ran on the third try. I stayed up until sunrise making it print patterns. Something clicked permanently.</p>
+        </article>
+
+        <article class="memory-card" style="--memory-color:#4cc9f0" data-tilt>
+          <span class="memory-emo" aria-hidden="true">📚</span>
+          <span class="memory-year">2017</span>
+          <span class="memory-phase">The learning years</span>
+          <h3>Consuming the internet</h3>
+          <p>Computer science by day, YouTube tutorials by night. Built 14 half-finished apps, broke my Linux install six times, and shipped my first real website — a fan page for a football club that got 3,000 visits.</p>
+        </article>
+
+        <article class="memory-card" style="--memory-color:#5eead4" data-tilt>
+          <span class="memory-emo" aria-hidden="true">💼</span>
+          <span class="memory-year">2019</span>
+          <span class="memory-phase">First freelance project</span>
+          <h3>The bakery that paid in cake</h3>
+          <p>Built an ordering site for a local bakery for ₹15,000 (and a lifetime discount on plum cake). Learned invoicing, deadlines, hosting panics at midnight — and that shipping beats perfect.</p>
+        </article>
+
+        <article class="memory-card" style="--memory-color:#f472b6" data-tilt>
+          <span class="memory-emo" aria-hidden="true">🚀</span>
+          <span class="memory-year">2021</span>
+          <span class="memory-phase">Going professional</span>
+          <h3>Startup trial by fire</h3>
+          <p>Joined a product startup as engineer #4. Watched our user count go from 800 to 100,000 in a year. Learned system design the honest way — from outages, post-mortems and one very humbling database migration.</p>
+        </article>
+
+        <article class="memory-card" style="--memory-color:#fbbf24" data-tilt>
+          <span class="memory-emo" aria-hidden="true">🧭</span>
+          <span class="memory-year">2023</span>
+          <span class="memory-phase">Career growth</span>
+          <h3>Leading, mentoring, designing</h3>
+          <p>Senior engineer leading a team of five. Built our design system from scratch, cut release cycles from weeks to days, and discovered I love growing people as much as growing products.</p>
+        </article>
+
+        <article class="memory-card" style="--memory-color:#4ade80" data-tilt>
+          <span class="memory-emo" aria-hidden="true">🔮</span>
+          <span class="memory-year">2026</span>
+          <span class="memory-phase">Future goals</span>
+          <h3>The horizon</h3>
+          <p>Deep in AI-assisted product engineering, prototyping tools that think alongside their users. The long game: an independent studio shipping small, sharp products from Kochi to the world.</p>
+        </article>
+
+      </div>
+
+      <div class="timeline-foot">
+        <div class="timeline-progress" aria-hidden="true"><span id="timeline-fill"></span></div>
+        <p class="timeline-hint">← drag to travel through time →</p>
+        <div class="timeline-nav">
+          <button id="tl-prev" aria-label="Previous memory">←</button>
+          <button id="tl-next" aria-label="Next memory">→</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       PROJECT UNIVERSE — floating project planets
+  ============================================================ -->
+  <section class="chamber container" id="universe" aria-label="Project universe">
+    <div class="chamber-head" data-reveal>
+      <p class="eyebrow">Chamber 02 · Project Universe</p>
+      <h2 class="chamber-title">Each idea grew into its own <span class="accent">world</span></h2>
+      <p class="chamber-desc">
+        Six planets orbit this mind. Click any of them to descend to the surface and
+        see what was built, what nearly broke, and what it changed.
+      </p>
+    </div>
+
+    <div class="universe-space" data-reveal="scale" style="--reveal-delay:0.15s" id="universe-space">
+      <!-- Planets are positioned via CSS custom props; data-project maps to the JS registry -->
+      <div class="planet-system" style="--x:8%; --y:12%; --size:clamp(96px,13vw,150px); --float-dur:8s;" data-depth="0.5">
+        <button class="planet" data-project="nebula" style="--planet-grad: radial-gradient(circle, #8b7cff, #3d2f9e); --planet-glow: rgba(124,108,255,0.5)" aria-haspopup="dialog" aria-label="Open project Nebula Analytics">
+          <span class="planet-pulse" aria-hidden="true"></span>
+          <span class="planet-body" aria-hidden="true"></span>
+          <span class="planet-ring-orbit" aria-hidden="true"></span>
+          <span class="planet-label"><strong>Nebula Analytics</strong><small>SaaS · realtime data</small></span>
+        </button>
+      </div>
+
+      <div class="planet-system" style="--x:38%; --y:6%; --size:clamp(70px,9vw,100px); --float-dur:6.4s; --float-delay:0.8s;" data-depth="0.9">
+        <button class="planet" data-project="echosense" style="--planet-grad: radial-gradient(circle, #ffd479, #b45309); --planet-glow: rgba(251,191,36,0.45)" aria-haspopup="dialog" aria-label="Open project EchoSense">
+          <span class="planet-pulse" aria-hidden="true"></span>
+          <span class="planet-body" aria-hidden="true"></span>
+          <span class="planet-label"><strong>EchoSense</strong><small>AI · meetings</small></span>
+        </button>
+      </div>
+
+      <div class="planet-system" style="--x:62%; --y:16%; --size:clamp(82px,11vw,120px); --float-dur:7.2s; --float-delay:1.6s;" data-depth="0.7">
+        <button class="planet" data-project="pulse" style="--planet-grad: radial-gradient(circle, #6ee7d8, #0f766e); --planet-glow: rgba(94,234,212,0.45)" aria-haspopup="dialog" aria-label="Open project Pulse">
+          <span class="planet-pulse" aria-hidden="true"></span>
+          <span class="planet-body" aria-hidden="true"></span>
+          <span class="planet-ring-orbit" aria-hidden="true"></span>
+          <span class="planet-label"><strong>Pulse</strong><small>PWA · health</small></span>
+        </button>
+      </div>
+
+      <div class="planet-system" style="--x:22%; --y:52%; --size:clamp(86px,11.5vw,126px); --float-dur:8.6s; --float-delay:2.4s;" data-depth="0.6">
+        <button class="planet" data-project="forgeline" style="--planet-grad: radial-gradient(circle, #67d7f5, #155e8a); --planet-glow: rgba(76,201,240,0.5)" aria-haspopup="dialog" aria-label="Open project Forgeline">
+          <span class="planet-pulse" aria-hidden="true"></span>
+          <span class="planet-body" aria-hidden="true"></span>
+          <span class="planet-label"><strong>Forgeline</strong><small>DevOps · CI/CD</small></span>
+        </button>
+      </div>
+
+      <div class="planet-system" style="--x:52%; --y:56%; --size:clamp(74px,9.5vw,105px); --float-dur:6.8s; --float-delay:1.1s;" data-depth="0.85">
+        <button class="planet" data-project="orbitui" style="--planet-grad: radial-gradient(circle, #f9a8d4, #9d2463); --planet-glow: rgba(244,114,182,0.45)" aria-haspopup="dialog" aria-label="Open project Orbit UI">
+          <span class="planet-pulse" aria-hidden="true"></span>
+          <span class="planet-body" aria-hidden="true"></span>
+          <span class="planet-ring-orbit" aria-hidden="true"></span>
+          <span class="planet-label"><strong>Orbit UI</strong><small>open source · design system</small></span>
+        </button>
+      </div>
+
+      <div class="planet-system" style="--x:78%; --y:48%; --size:clamp(92px,12.5vw,140px); --float-dur:9s; --float-delay:0.4s;" data-depth="0.55">
+        <button class="planet" data-project="lumen" style="--planet-grad: radial-gradient(circle, #86efac, #166534); --planet-glow: rgba(74,222,128,0.4)" aria-haspopup="dialog" aria-label="Open project Lumen CMS">
+          <span class="planet-pulse" aria-hidden="true"></span>
+          <span class="planet-body" aria-hidden="true"></span>
+          <span class="planet-label"><strong>Lumen CMS</strong><small>platform · content</small></span>
+        </button>
+      </div>
+
+      <p class="universe-legend">6 worlds discovered · click a planet to land</p>
+    </div>
+  </section>
+
+  <!-- Project modal (content injected by JS) -->
+  <div class="project-modal" id="project-modal" role="dialog" aria-modal="true" aria-labelledby="pm-title-el">
+    <div class="project-modal-backdrop" data-close-modal></div>
+    <div class="project-modal-card" id="project-modal-card">
+      <button class="project-modal-close" data-close-modal aria-label="Close project details">✕</button>
+      <div id="project-modal-content"><!-- injected --></div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       SKILL CONSTELLATION
+  ============================================================ -->
+  <section class="chamber container" id="constellation" aria-label="Skill constellation">
+    <div class="chamber-head" data-reveal>
+      <p class="eyebrow">Chamber 03 · Skill Constellation</p>
+      <h2 class="chamber-title">A night sky of <span class="accent">abilities</span></h2>
+      <p class="chamber-desc">
+        Skills aren't bars on a chart — they're stars that form patterns.
+        Hover any star to read it. Use the legend to light up a galaxy.
+      </p>
+    </div>
+
+    <div class="constellation-wrap" data-reveal="scale" style="--reveal-delay:0.15s">
+      <canvas id="constellation-canvas" role="img" aria-label="Interactive constellation of skills grouped by Frontend, Backend, Cloud, Design and AI"></canvas>
+      <div class="constellation-tooltip" id="constellation-tooltip" aria-hidden="true"></div>
+    </div>
+
+    <div class="constellation-legend" id="constellation-legend" data-reveal style="--reveal-delay:0.25s" role="group" aria-label="Skill group filters">
+      <!-- legend buttons injected by JS -->
+    </div>
+
+    <!-- Accessible fallback list -->
+    <ul class="sr-only" id="skills-fallback"></ul>
+  </section>
+
+  <!-- ============================================================
+       THOUGHT LAB — sticky notes of ideas
+  ============================================================ -->
+  <section class="chamber container" id="lab" aria-label="Thought lab">
+    <div class="chamber-head" data-reveal>
+      <p class="eyebrow">Chamber 04 · Thought Lab</p>
+      <h2 class="chamber-title">Unfinished thoughts, <span class="accent">pinned mid-air</span></h2>
+      <p class="chamber-desc">
+        The messy corkboard of my mind — raw ideas, half-run experiments and product
+        opinions I can't let go of. Nothing here is polished. That's the point.
+      </p>
+    </div>
+
+    <div class="lab-board">
+      <article class="note" style="--note-c:#4cc9f0" data-reveal data-tilt>
+        <span class="note-kind">Idea</span>
+        <h3>Documentation with a freshness score</h3>
+        <p>Docs rot silently. What if every doc page had a decay meter tied to git activity in the code it describes? Red pages get auto-flagged for review. Nobody trusts stale docs — now they wouldn't have to guess.</p>
+        <span class="note-date">pinned · Mar 2026</span>
+      </article>
+
+      <article class="note" style="--note-c:#f472b6; --reveal-delay:0.08s" data-reveal data-tilt>
+        <span class="note-kind">Experiment</span>
+        <h3>Embeddings-powered site search</h3>
+        <p>Swapped our keyword search for a vector-embedding pipeline over a weekend. Zero-result queries dropped from 18% to 5.5%. Latency +40ms — worth it. Writing this up properly soon.</p>
+        <span class="note-date">logged · Feb 2026</span>
+      </article>
+
+      <article class="note" style="--note-c:#fbbf24" data-reveal data-tilt>
+        <span class="note-kind">Note</span>
+        <h3>Invisible until missing</h3>
+        <p>Good design is invisible until it's missing. Great engineering too. The best compliment a system can get is silence — nobody notices infrastructure that simply works.</p>
+        <span class="note-date">scribbled · Jan 2026</span>
+      </article>
+
+      <article class="note" style="--note-c:#5eead4" data-reveal data-tilt>
+        <span class="note-kind">Product</span>
+        <h3>Onboarding is the empty state</h3>
+        <p>Onboarding isn't a five-step tour — it's the first ten seconds of your empty state. If a blank dashboard doesn't tell people what to do next, no tooltip carousel will save it.</p>
+        <span class="note-date">pinned · Dec 2025</span>
+      </article>
+
+      <article class="note" style="--note-c:#7c6cff" data-reveal data-tilt>
+        <span class="note-kind">Experiment</span>
+        <h3>Scroll-driven animations, no JS</h3>
+        <p>Prototyped a landing page using CSS <code>animation-timeline: scroll()</code> only. 90% of my parallax JS became deletable. The browser is quietly eating our animation libraries.</p>
+        <span class="note-date">logged · Nov 2025</span>
+      </article>
+
+      <article class="note" style="--note-c:#4ade80" data-reveal data-tilt>
+        <span class="note-kind">Idea</span>
+        <h3>Standup bot that writes itself</h3>
+        <p>A terminal-native bot that drafts your standup from yesterday's commits, PR reviews and calendar. You edit two lines instead of writing ten. Meetings shrink. Everyone wins.</p>
+        <span class="note-date">pinned · Oct 2025</span>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       ACHIEVEMENT VAULT
+  ============================================================ -->
+  <section class="chamber container" id="vault" aria-label="Achievement vault">
+    <div class="chamber-head" data-reveal>
+      <p class="eyebrow">Chamber 05 · Achievement Vault</p>
+      <h2 class="chamber-title">Behind this door: <span class="accent">proof of work</span></h2>
+      <p class="chamber-desc">
+        Certifications, awards and milestones — sealed until you turn the wheel.
+      </p>
+    </div>
+
+    <div class="vault-scene" id="vault-scene" data-reveal="scale" style="--reveal-delay:0.15s">
+      <!-- Interior treasures -->
+      <div class="vault-interior" aria-hidden="false">
+        <div class="vault-grid">
+          <div class="vault-item" style="--vault-delay:1.7s"><span class="vi-icon">🏅</span><span class="vi-kind">Certification</span><h3>AWS Solutions Architect — Professional</h3><p>Amazon Web Services · 2024</p></div>
+          <div class="vault-item" style="--vault-delay:1.85s"><span class="vi-icon">☁️</span><span class="vi-kind">Certification</span><h3>Google Cloud Professional Developer</h3><p>Google Cloud · 2023</p></div>
+          <div class="vault-item" style="--vault-delay:2.0s"><span class="vi-icon">🏆</span><span class="vi-kind">Award</span><h3>Winner — Smart India Hackathon</h3><p>Built a disaster-relief logistics platform in 36 hours · 2022</p></div>
+          <div class="vault-item" style="--vault-delay:2.15s"><span class="vi-icon">🎤</span><span class="vi-kind">Speaking</span><h3>React India 2024 — “Designing for Motion”</h3><p>Talk on motion systems for product UIs · 400+ attendees</p></div>
+          <div class="vault-item" style="--vault-delay:2.3s"><span class="vi-icon">⭐</span><span class="vi-kind">Milestone</span><h3>2,100+ GitHub stars</h3><p>Orbit UI open-source design system · ongoing</p></div>
+          <div class="vault-item" style="--vault-delay:2.45s"><span class="vi-icon">🌱</span><span class="vi-kind">Milestone</span><h3>25+ developers mentored</h3><p>Through internal guilds and community bootcamps</p></div>
+          <div class="vault-item" style="--vault-delay:2.6s"><span class="vi-icon">🎙️</span><span class="vi-kind">Speaking</span><h3>JSConf Asia community meetup</h3><p>Lightning talk — “The death of the loading spinner” · 2025</p></div>
+          <div class="vault-item" style="--vault-delay:2.75s"><span class="vi-icon">📈</span><span class="vi-kind">Milestone</span><h3>Scaled a product to 100k users</h3><p>Zero-downtime migrations, 99.95% uptime year · 2021–2023</p></div>
+        </div>
+      </div>
+
+      <div class="vault-lightsweep" aria-hidden="true"></div>
+
+      <!-- The door -->
+      <div class="vault-door" id="vault-door" role="button" tabindex="0" aria-label="Open the achievement vault" aria-expanded="false">
+        <div class="vault-mech">
+          <div class="vault-wheel" aria-hidden="true">
+            <span class="spoke"></span><span class="spoke"></span><span class="spoke"></span>
+            <span class="hub">🔒</span>
+          </div>
+          <p class="vault-status" id="vault-status">Vault sealed</p><br />
+          <button class="btn btn-ghost vault-open-btn" data-magnetic tabindex="-1">Turn the wheel</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       FUTURE ROADMAP
+  ============================================================ -->
+  <section class="chamber container" id="roadmap" aria-label="Future roadmap">
+    <div class="chamber-head" data-reveal>
+      <p class="eyebrow">Chamber 06 · Future Roadmap</p>
+      <h2 class="chamber-title">Where this mind is <span class="accent">heading</span></h2>
+      <p class="chamber-desc">
+        A palace is never finished. The spine below lights up as you travel toward the long game.
+      </p>
+    </div>
+
+    <div class="roadmap-track" id="roadmap-track">
+      <div class="road-line" aria-hidden="true"><span class="road-line-fill" id="road-fill"></span></div>
+
+      <article class="road-stop" style="--stop-c:#4cc9f0" data-reveal="left">
+        <span class="road-when">Now · 2026</span>
+        <h3>Current focus</h3>
+        <p>Agentic AI systems in production — building evaluation pipelines, tool-use patterns and human-in-the-loop workflows that make AI features trustworthy, not just demo-worthy.</p>
+        <div class="road-tags"><span class="chip">LLM engineering</span><span class="chip">evals</span><span class="chip">product AI</span></div>
+      </article>
+
+      <article class="road-stop" style="--stop-c:#7c6cff" data-reveal="right">
+        <span class="road-when">Next · 6 months</span>
+        <h3>Learning goals</h3>
+        <p>Rust for systems-level tooling, deeper WebGPU for data-heavy visualizations, and shipping Orbit UI v3 with full design-token automation from Figma to code.</p>
+        <div class="road-tags"><span class="chip">Rust</span><span class="chip">WebGPU</span><span class="chip">Orbit UI v3</span></div>
+      </article>
+
+      <article class="road-stop" style="--stop-c:#5eead4" data-reveal="left">
+        <span class="road-when">2027</span>
+        <h3>The studio experiment</h3>
+        <p>Launch a micro-SaaS studio: three small, sharp, profitable products in twelve months. Tiny team, high leverage, everything designed and engineered under one roof.</p>
+        <div class="road-tags"><span class="chip">micro-SaaS</span><span class="chip">indie</span><span class="chip">0→1</span></div>
+      </article>
+
+      <article class="road-stop" style="--stop-c:#f472b6" data-reveal="right">
+        <span class="road-when">Long-term vision</span>
+        <h3>Build the bridge</h3>
+        <p>A design-engineering studio bridging India and global startups — and along the way, teach 10,000 developers to think in products, not tickets. Palaces are better with company.</p>
+        <div class="road-tags"><span class="chip">studio</span><span class="chip">mentorship</span><span class="chip">community</span></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       COMMUNICATION TERMINAL
+  ============================================================ -->
+  <section class="chamber container" id="contact" aria-label="Contact terminal">
+    <div class="chamber-head" data-reveal>
+      <p class="eyebrow">Chamber 07 · Communication Array</p>
+      <h2 class="chamber-title">Open a channel to the <span class="accent">outside world</span></h2>
+      <p class="chamber-desc">
+        No forms here. Type into the terminal like it's 1984 — but with better latency.
+        Try <code style="color:var(--cyan)">help</code> to see what it understands.
+      </p>
+    </div>
+
+    <div class="terminal-grid">
+      <div class="contact-cards" data-reveal="left" style="--reveal-delay:0.1s">
+        <a class="contact-card" href="mailto:hello@gokulsuresh.dev">
+          <span class="cc-icon" aria-hidden="true">✉️</span>
+          <span><strong>Email</strong><span>hello@gokulsuresh.dev</span></span>
+        </a>
+        <a class="contact-card" href="https://github.com" target="_blank" rel="noopener noreferrer">
+          <span class="cc-icon" aria-hidden="true">🐙</span>
+          <span><strong>GitHub</strong><span>github.com/gokulsuresh</span></span>
+        </a>
+        <a class="contact-card" href="https://linkedin.com" target="_blank" rel="noopener noreferrer">
+          <span class="cc-icon" aria-hidden="true">💼</span>
+          <span><strong>LinkedIn</strong><span>linkedin.com/in/gokulsuresh</span></span>
+        </a>
+        <a class="contact-card" href="https://x.com" target="_blank" rel="noopener noreferrer">
+          <span class="cc-icon" aria-hidden="true">🐦</span>
+          <span><strong>X / Twitter</strong><span>@gokulbuilds</span></span>
+        </a>
+        <div class="contact-card">
+          <span class="cc-icon" aria-hidden="true">📍</span>
+          <span><strong>Coordinates</strong><span>Kochi, Kerala, India · UTC+5:30</span></span>
+        </div>
+      </div>
+
+      <div class="terminal" data-reveal="right" style="--reveal-delay:0.2s">
+        <div class="terminal-bar">
+          <span class="t-dot red"></span><span class="t-dot yel"></span><span class="t-dot grn"></span>
+          <span class="t-title">visitor@mindpalace: ~/transmit</span>
+        </div>
+        <div class="terminal-body" id="terminal-body" aria-live="polite"></div>
+        <form class="terminal-input-row" id="terminal-form">
+          <label class="t-prompt" for="terminal-input">visitor@mindpalace:~$</label>
+          <input id="terminal-input" type="text" autocomplete="off" spellcheck="false"
+                 placeholder="type 'help' and press Enter" aria-label="Terminal command input" />
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============================================================
+     FOOTER
+============================================================ -->
+<footer class="footer">
+  <div class="container footer-inner">
+    <p class="footer-quote">“A mind palace is never finished — it just gets new rooms.”</p>
+    <button class="footer-top" id="back-to-top" data-magnetic aria-label="Back to the gateway">↑</button>
+    <p class="footer-meta">
+      © 2026 Gokul Suresh · built with raw HTML, CSS &amp; JS<br />
+      no frameworks were harmed · <a href="mailto:hello@gokulsuresh.dev">hello@gokulsuresh.dev</a>
+    </p>
+  </div>
+</footer>
+
+
+<script>
+/* ============================================================
+   THE DIGITAL MIND PALACE — interaction layer
+   ------------------------------------------------------------
+   01. Utilities
+   02. Loader sequence
+   03. Gateway entry
+   04. Particle space canvas
+   05. Custom cursor
+   06. Magnetic elements
+   07. 3D tilt cards
+   08. Scroll reveal + nav spy + progress
+   09. Role text rotator + stat counters
+   10. Memory timeline (drag / arrows / progress)
+   11. Project universe (parallax + modal)
+   12. Skill constellation canvas
+   13. Achievement vault
+   14. Roadmap spine fill
+   15. Communication terminal
+   ============================================================ */
+(() => {
+"use strict";
+
+/* ---------- 01. Utilities ---------- */
+const $  = (sel, ctx = document) => ctx.querySelector(sel);
+const $$ = (sel, ctx = document) => [...ctx.querySelectorAll(sel)];
+const clamp = (v, min, max) => Math.min(max, Math.max(min, v));
+const lerp  = (a, b, t) => a + (b - a) * t;
+const prefersReducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const isTouch = matchMedia("(hover: none), (pointer: coarse)").matches;
+
+/* ---------- 02. Loader sequence ---------- */
+const loader = $("#loader");
+const loaderFill = $("#loader-fill");
+const loaderStatus = $("#loader-status");
+const bootLines = [
+  "initializing memory core…",
+  "indexing 6 project worlds…",
+  "mapping skill constellations…",
+  "unsealing thought lab…",
+  "neural link ready."
+];
+
+function bootPalace() {
+  if (prefersReducedMotion) {
+    loader.classList.add("is-done");
+    return;
+  }
+  let step = 0;
+  const total = bootLines.length;
+  const tick = () => {
+    loaderStatus.textContent = bootLines[step];
+    loaderFill.style.width = `${((step + 1) / total) * 100}%`;
+    step++;
+    if (step < total) setTimeout(tick, 260);
+    else setTimeout(() => loader.classList.add("is-done"), 420);
+  };
+  tick();
+}
+bootPalace();
+
+/* ---------- 03. Gateway entry ---------- */
+const gateway = $("#gateway");
+const enterBtn = $("#enter-btn");
+const nav = $("#nav");
+let entered = false;
+
+function enterPalace() {
+  if (entered) return;
+  entered = true;
+  gateway.classList.add("is-entering");
+  const delay = prefersReducedMotion ? 0 : 950;
+  setTimeout(() => {
+    gateway.classList.add("is-open");
+    document.body.classList.remove("is-locked");
+    nav.classList.add("is-visible");
+    // Ensure hero reveals fire once visible
+    revealObserver && $$("[data-reveal]", $("#identity")).forEach(el => revealObserver.observe(el));
+  }, delay);
+  setTimeout(() => { gateway.remove(); }, delay + 1200);
+}
+enterBtn.addEventListener("click", enterPalace);
+window.addEventListener("keydown", (e) => {
+  if (e.key === "Enter" && !entered && document.activeElement.tagName !== "INPUT") enterPalace();
+});
+
+/* ---------- 04. Particle space canvas ---------- */
+const spaceCanvas = $("#space-canvas");
+const sctx = spaceCanvas.getContext("2d");
+let stars = [], mouse = { x: -9999, y: -9999 };
+const DPR = Math.min(window.devicePixelRatio || 1, 2);
+
+function resizeSpace() {
+  spaceCanvas.width = innerWidth * DPR;
+  spaceCanvas.height = innerHeight * DPR;
+  spaceCanvas.style.width = innerWidth + "px";
+  spaceCanvas.style.height = innerHeight + "px";
+  sctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  const count = clamp(Math.floor((innerWidth * innerHeight) / 16000), 50, 150);
+  stars = Array.from({ length: count }, () => ({
+    x: Math.random() * innerWidth,
+    y: Math.random() * innerHeight,
+    r: Math.random() * 1.5 + 0.3,
+    depth: Math.random() * 0.7 + 0.3,           // parallax layer
+    vx: (Math.random() - 0.5) * 0.08,
+    vy: (Math.random() - 0.5) * 0.08,
+    tw: Math.random() * Math.PI * 2,            // twinkle phase
+    hue: Math.random() > 0.85 ? "124,108,255" : Math.random() > 0.5 ? "76,201,240" : "230,232,255"
+  }));
+}
+
+let spaceRAF, scrollYCache = 0;
+function drawSpace(t) {
+  sctx.clearRect(0, 0, innerWidth, innerHeight);
+  for (const s of stars) {
+    s.x += s.vx; s.y += s.vy;
+    if (s.x < -5) s.x = innerWidth + 5; if (s.x > innerWidth + 5) s.x = -5;
+    if (s.y < -5) s.y = innerHeight + 5; if (s.y > innerHeight + 5) s.y = -5;
+    const twinkle = 0.5 + 0.5 * Math.sin(t / 900 + s.tw);
+    const parallaxY = (scrollYCache * s.depth * 0.06) % innerHeight;
+    let y = s.y - parallaxY; if (y < 0) y += innerHeight;
+    sctx.beginPath();
+    sctx.arc(s.x, y, s.r, 0, Math.PI * 2);
+    sctx.fillStyle = `rgba(${s.hue},${0.25 + twinkle * 0.55})`;
+    sctx.fill();
+    // Connect to cursor when near — the "neural" feel
+    const dx = s.x - mouse.x, dy = y - mouse.y;
+    const dist = Math.hypot(dx, dy);
+    if (dist < 130) {
+      sctx.beginPath();
+      sctx.moveTo(s.x, y); sctx.lineTo(mouse.x, mouse.y);
+      sctx.strokeStyle = `rgba(124,108,255,${(1 - dist / 130) * 0.28})`;
+      sctx.lineWidth = 0.6;
+      sctx.stroke();
+    }
+  }
+  spaceRAF = requestAnimationFrame(drawSpace);
+}
+
+if (!prefersReducedMotion) {
+  resizeSpace();
+  spaceRAF = requestAnimationFrame(drawSpace);
+  addEventListener("resize", resizeSpace);
+  addEventListener("mousemove", e => { mouse.x = e.clientX; mouse.y = e.clientY; });
+  addEventListener("scroll", () => { scrollYCache = scrollY; }, { passive: true });
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) cancelAnimationFrame(spaceRAF);
+    else spaceRAF = requestAnimationFrame(drawSpace);
+  });
+}
+
+/* ---------- 05. Custom cursor ---------- */
+const cDot = $(".cursor-dot"), cRing = $(".cursor-ring");
+if (!isTouch && !prefersReducedMotion) {
+  let rx = -100, ry = -100, tx = -100, ty = -100;
+  addEventListener("mousemove", e => {
+    tx = e.clientX; ty = e.clientY;
+    cDot.style.transform = `translate(${tx}px, ${ty}px) translate(-50%,-50%)`;
+  });
+  (function ringLoop() {
+    rx = lerp(rx, tx, 0.16); ry = lerp(ry, ty, 0.16);
+    cRing.style.transform = `translate(${rx}px, ${ry}px) translate(-50%,-50%)`;
+    requestAnimationFrame(ringLoop);
+  })();
+  // Grow the ring over interactive things
+  const hoverSel = "a, button, [data-magnetic], .planet, .note, .memory-card, input, .contact-card";
+  document.addEventListener("mouseover", e => {
+    if (e.target.closest(hoverSel)) cRing.classList.add("is-hover");
+  });
+  document.addEventListener("mouseout", e => {
+    if (e.target.closest(hoverSel)) cRing.classList.remove("is-hover");
+  });
+} else {
+  cDot.remove(); cRing.remove();
+}
+
+/* ---------- 06. Magnetic elements ---------- */
+if (!isTouch && !prefersReducedMotion) {
+  $$("[data-magnetic]").forEach(el => {
+    const strength = 14;
+    el.addEventListener("mousemove", e => {
+      const r = el.getBoundingClientRect();
+      const mx = ((e.clientX - r.left) / r.width - 0.5) * strength;
+      const my = ((e.clientY - r.top) / r.height - 0.5) * strength;
+      el.style.transform = `translate(${mx}px, ${my}px)`;
+    });
+    el.addEventListener("mouseleave", () => { el.style.transform = ""; });
+  });
+}
+
+/* ---------- 07. 3D tilt cards ---------- */
+if (!isTouch && !prefersReducedMotion) {
+  $$("[data-tilt]").forEach(el => {
+    el.addEventListener("mousemove", e => {
+      const r = el.getBoundingClientRect();
+      const px = (e.clientX - r.left) / r.width - 0.5;
+      const py = (e.clientY - r.top) / r.height - 0.5;
+      el.style.transform = `perspective(800px) rotateY(${px * 7}deg) rotateX(${-py * 7}deg) translateY(-6px)`;
+    });
+    el.addEventListener("mouseleave", () => { el.style.transform = ""; });
+  });
+}
+
+/* ---------- 08. Scroll reveal + nav spy + progress ---------- */
+const revealObserver = new IntersectionObserver(entries => {
+  for (const en of entries) {
+    if (en.isIntersecting) {
+      en.target.classList.add("is-revealed");
+      revealObserver.unobserve(en.target);
+    }
+  }
+}, { threshold: 0.12, rootMargin: "0px 0px -8% 0px" });
+$$("[data-reveal]").forEach(el => revealObserver.observe(el));
+
+// Section spy for nav highlighting
+const sections = ["memories", "universe", "constellation", "lab", "vault", "roadmap", "contact"]
+  .map(id => document.getElementById(id));
+const spyObserver = new IntersectionObserver(entries => {
+  for (const en of entries) {
+    if (en.isIntersecting) {
+      $$(".nav-links a").forEach(a =>
+        a.classList.toggle("is-active", a.getAttribute("href") === `#${en.target.id}`));
+    }
+  }
+}, { rootMargin: "-40% 0px -55% 0px" });
+sections.forEach(s => s && spyObserver.observe(s));
+
+// Nav hide-on-scroll-down, show-on-scroll-up + progress bar
+const progressFill = $("#scroll-progress-fill");
+let lastY = 0;
+addEventListener("scroll", () => {
+  const y = scrollY;
+  const h = document.documentElement.scrollHeight - innerHeight;
+  progressFill.style.transform = `scaleX(${h > 0 ? y / h : 0})`;
+  if (entered) {
+    if (y > lastY && y > 400) { nav.classList.add("is-hidden"); nav.classList.remove("is-visible"); }
+    else { nav.classList.remove("is-hidden"); nav.classList.add("is-visible"); }
+  }
+  lastY = y;
+}, { passive: true });
+
+// Mobile menu
+const navToggle = $("#nav-toggle");
+navToggle.addEventListener("click", () => {
+  const open = document.body.classList.toggle("menu-open");
+  navToggle.setAttribute("aria-expanded", String(open));
+});
+$$(".mobile-menu a").forEach(a => a.addEventListener("click", () => {
+  document.body.classList.remove("menu-open");
+  navToggle.setAttribute("aria-expanded", "false");
+}));
+
+// Back to top
+$("#back-to-top").addEventListener("click", () => scrollTo({ top: 0, behavior: prefersReducedMotion ? "auto" : "smooth" }));
+
+/* ---------- 09. Role text rotator + stat counters ---------- */
+const roles = ["digital experiences", "realtime systems", "design systems", "AI-native products", "delightful interfaces"];
+const roleEl = $("#role-swap");
+let roleIdx = 0;
+if (!prefersReducedMotion) {
+  setInterval(() => {
+    roleIdx = (roleIdx + 1) % roles.length;
+    const next = roles[roleIdx];
+    // simple type-out effect
+    let i = 0;
+    const typer = setInterval(() => {
+      roleEl.textContent = next.slice(0, ++i);
+      if (i >= next.length) clearInterval(typer);
+    }, 42);
+  }, 3600);
+}
+
+// Count-up stats once visible
+const statObserver = new IntersectionObserver(entries => {
+  for (const en of entries) {
+    if (!en.isIntersecting) continue;
+    statObserver.unobserve(en.target);
+    const target = +en.target.dataset.count;
+    if (prefersReducedMotion) { en.target.textContent = target; continue; }
+    const t0 = performance.now(), dur = 1600;
+    (function step(now) {
+      const p = clamp((now - t0) / dur, 0, 1);
+      en.target.textContent = Math.round(target * (1 - Math.pow(1 - p, 3)));
+      if (p < 1) requestAnimationFrame(step);
+    })(t0);
+  }
+}, { threshold: 0.6 });
+$$("[data-count]").forEach(el => statObserver.observe(el));
+
+/* ---------- 10. Memory timeline ---------- */
+const track = $("#timeline-track");
+const tlFill = $("#timeline-fill");
+
+// Drag to scroll
+let dragging = false, dragStartX = 0, dragStartScroll = 0;
+track.addEventListener("pointerdown", e => {
+  dragging = true; dragStartX = e.clientX; dragStartScroll = track.scrollLeft;
+  track.classList.add("is-dragging");
+  track.setPointerCapture(e.pointerId);
+});
+track.addEventListener("pointermove", e => {
+  if (!dragging) return;
+  track.scrollLeft = dragStartScroll - (e.clientX - dragStartX);
+});
+["pointerup", "pointercancel"].forEach(ev => track.addEventListener(ev, () => {
+  dragging = false; track.classList.remove("is-dragging");
+}));
+
+// Progress + arrows
+function updateTimelineProgress() {
+  const max = track.scrollWidth - track.clientWidth;
+  tlFill.style.width = `${max > 0 ? (track.scrollLeft / max) * 100 : 100}%`;
+}
+track.addEventListener("scroll", updateTimelineProgress, { passive: true });
+updateTimelineProgress();
+
+const cardWidth = () => ($(".memory-card")?.offsetWidth || 320) + 24;
+$("#tl-prev").addEventListener("click", () => track.scrollBy({ left: -cardWidth(), behavior: "smooth" }));
+$("#tl-next").addEventListener("click", () => track.scrollBy({ left:  cardWidth(), behavior: "smooth" }));
+
+// Vertical wheel scrolls the corridor while hovering it
+track.addEventListener("wheel", e => {
+  if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+    const max = track.scrollWidth - track.clientWidth;
+    const atEdge = (e.deltaY > 0 && track.scrollLeft >= max - 2) || (e.deltaY < 0 && track.scrollLeft <= 2);
+    if (!atEdge) { e.preventDefault(); track.scrollLeft += e.deltaY; }
+  }
+}, { passive: false });
+
+/* ---------- 11. Project universe ---------- */
+const PROJECTS = {
+  nebula: {
+    tag: "SaaS platform · 2023–present", accent: "#8b7cff", glow: "rgba(124,108,255,0.3)",
+    title: "Nebula Analytics",
+    tagline: "Real-time product analytics that renders 50,000 events per second without breaking a sweat.",
+    overview: "A self-serve analytics platform for product teams who outgrew spreadsheets but dreaded enterprise tooling. I led the frontend architecture and co-designed the query engine's API surface. Nebula ingests behavioural events and answers questions like 'where do trial users stall?' in under 300ms.",
+    tech: ["React", "TypeScript", "Node.js", "ClickHouse", "WebSockets", "Redis", "AWS ECS"],
+    challenge: "Rendering live dashboards with 50k+ data points at 60fps. DOM charts collapsed at 5k points, so I built a canvas-based rendering layer with level-of-detail sampling — zoomed out you see aggregates, zoomed in you see raw events. Memory usage dropped 78%.",
+    results: [["12k", "monthly active users"], ["300ms", "p95 query latency"], ["40%", "churn reduction for clients"]]
+  },
+  pulse: {
+    tag: "PWA · health · 2022", accent: "#5eead4", glow: "rgba(94,234,212,0.28)",
+    title: "Pulse",
+    tagline: "A habit tracker that works on a mountain with no signal — and syncs when you descend.",
+    overview: "An offline-first progressive web app for building health habits. Designed for intermittent connectivity: every interaction is instant and local, syncing opportunistically in the background. I designed the product end-to-end and wrote most of the sync engine.",
+    tech: ["Svelte", "TypeScript", "IndexedDB", "Supabase", "Service Workers", "CRDTs"],
+    challenge: "Conflict-free offline sync. Two devices editing the same habit offline used to produce duplicate streaks. I moved the data model to CRDT-based merge semantics — last-write-wins per field with vector clocks — and sync conflicts disappeared entirely.",
+    results: [["30k", "installs"], ["4.8★", "average rating"], ["71%", "30-day retention"]]
+  },
+  forgeline: {
+    tag: "DevOps tooling · 2023", accent: "#67d7f5", glow: "rgba(76,201,240,0.3)",
+    title: "Forgeline",
+    tagline: "A CI/CD pipeline visualizer that turns wall-of-text build logs into a living map.",
+    overview: "Internal DevOps tool, later open-sourced. Forgeline renders your entire pipeline as an interactive graph — every stage, artifact and test shard — with logs streaming in place. Built after one too many 3 AM deploys spent grepping through 40,000-line logs.",
+    tech: ["Go", "gRPC", "D3.js", "WebSockets", "Kubernetes", "OpenTelemetry"],
+    challenge: "Streaming logs from hundreds of parallel build shards without melting the browser. Solution: a Go fan-in service that batches and delta-compresses log frames, plus a virtualized log viewer that keeps only the visible window in the DOM.",
+    results: [["60%", "faster failure diagnosis"], ["400+", "pipelines visualized daily"], ["1.2k", "GitHub stars"]]
+  },
+  lumen: {
+    tag: "Content platform · 2024", accent: "#86efac", glow: "rgba(74,222,128,0.26)",
+    title: "Lumen CMS",
+    tagline: "A headless CMS that creative studios actually enjoy — schema in the morning, live site by lunch.",
+    overview: "A headless content platform built for design studios managing dozens of client sites. Editors get a beautiful, fast authoring UI; developers get a typed GraphQL API and instant preview environments. I architected the content modelling system and the migration tooling.",
+    tech: ["Node.js", "GraphQL", "PostgreSQL", "S3", "Next.js", "Docker", "Terraform"],
+    challenge: "Zero-downtime schema migrations on live content. Editors kept editing while structures changed underneath them. I built a versioned-schema layer where old and new shapes coexist during migration windows, with lazy per-document upgrades on read.",
+    results: [["200+", "sites powered"], ["0", "downtime migrations"], ["3×", "faster editorial workflow"]]
+  },
+  echosense: {
+    tag: "AI product · 2025", accent: "#ffd479", glow: "rgba(251,191,36,0.26)",
+    title: "EchoSense",
+    tagline: "Meetings end. EchoSense hands you the decisions, owners and deadlines before you reach your desk.",
+    overview: "An AI meeting companion that transcribes, identifies speakers, and extracts structured outcomes — decisions made, action items with owners, open questions. Built with a privacy-first architecture: audio is processed and discarded, never stored.",
+    tech: ["Python", "FastAPI", "Whisper", "Claude API", "pgvector", "React", "WebRTC"],
+    challenge: "Speaker attribution in messy real-world audio — crosstalk, laptops mid-table, accents. Combined diarization embeddings with calendar-participant matching and a confidence threshold that gracefully falls back to 'Speaker 2' rather than guessing wrong.",
+    results: [["5h", "saved per team weekly"], ["92%", "action-item accuracy"], ["15", "pilot companies"]]
+  },
+  orbitui: {
+    tag: "Open source · ongoing", accent: "#f9a8d4", glow: "rgba(244,114,182,0.26)",
+    title: "Orbit UI",
+    tagline: "A framework-agnostic design system: 40 components, every framework, one source of truth.",
+    overview: "My open-source design system built on Web Components — works in React, Vue, Svelte or plain HTML unchanged. Ships with design tokens that sync from Figma via a CLI, full keyboard navigation, and dark mode as a first-class citizen, not an afterthought.",
+    tech: ["Web Components", "TypeScript", "Figma API", "CSS custom properties", "Playwright", "Storybook"],
+    challenge: "One accessibility tree across every framework's rendering quirks. Built a compliance test harness running 900+ axe-core and keyboard-navigation scenarios against every component in every framework wrapper, on every PR.",
+    results: [["2.1k", "GitHub stars"], ["40", "components"], ["100%", "WCAG 2.1 AA coverage"]]
+  }
+};
+
+// Gentle mouse parallax over the universe
+const universeSpace = $("#universe-space");
+if (!isTouch && !prefersReducedMotion) {
+  universeSpace.addEventListener("mousemove", e => {
+    const r = universeSpace.getBoundingClientRect();
+    const px = (e.clientX - r.left) / r.width - 0.5;
+    const py = (e.clientY - r.top) / r.height - 0.5;
+    $$(".planet-system").forEach(p => {
+      const d = +p.dataset.depth || 0.5;
+      p.style.translate = `${px * 26 * d}px ${py * 20 * d}px`;
+    });
+  });
+  universeSpace.addEventListener("mouseleave", () => {
+    $$(".planet-system").forEach(p => { p.style.translate = ""; });
+  });
+}
+
+// Modal open/close
+const modal = $("#project-modal");
+const modalCard = $("#project-modal-card");
+const modalContent = $("#project-modal-content");
+let lastFocused = null;
+
+function openProject(key) {
+  const p = PROJECTS[key];
+  if (!p) return;
+  modalCard.style.setProperty("--modal-glow", p.glow);
+  modalCard.style.setProperty("--modal-accent", p.accent);
+  modalContent.innerHTML = `
+    <p class="pm-orbit-tag">${p.tag}</p>
+    <h3 class="pm-title" id="pm-title-el">${p.title}</h3>
+    <p class="pm-tagline">${p.tagline}</p>
+    <div class="pm-section">
+      <h4>Mission log</h4>
+      <p>${p.overview}</p>
+    </div>
+    <div class="pm-section">
+      <h4>Technology onboard</h4>
+      <div class="pm-tech">${p.tech.map(t => `<span class="chip">${t}</span>`).join("")}</div>
+    </div>
+    <div class="pm-section">
+      <h4>Gravity well — the hard problem</h4>
+      <p>${p.challenge}</p>
+    </div>
+    <div class="pm-section">
+      <h4>Impact readings</h4>
+      <div class="pm-results">
+        ${p.results.map(([num, label]) => `<div class="pm-result"><strong>${num}</strong><span>${label}</span></div>`).join("")}
+      </div>
+    </div>`;
+  lastFocused = document.activeElement;
+  modal.classList.add("is-open");
+  document.body.classList.add("is-modal-open");
+  $(".project-modal-close").focus();
+}
+function closeProject() {
+  modal.classList.remove("is-open");
+  document.body.classList.remove("is-modal-open");
+  lastFocused && lastFocused.focus();
+}
+$$(".planet").forEach(pl => pl.addEventListener("click", () => openProject(pl.dataset.project)));
+$$("[data-close-modal]").forEach(el => el.addEventListener("click", closeProject));
+addEventListener("keydown", e => { if (e.key === "Escape" && modal.classList.contains("is-open")) closeProject(); });
+
+/* ---------- 12. Skill constellation canvas ---------- */
+const GROUPS = {
+  frontend: { label: "Frontend", color: "#4cc9f0", cx: 0.16, cy: 0.38 },
+  backend:  { label: "Backend",  color: "#7c6cff", cx: 0.40, cy: 0.70 },
+  cloud:    { label: "Cloud",    color: "#5eead4", cx: 0.63, cy: 0.32 },
+  design:   { label: "Design",   color: "#f472b6", cx: 0.85, cy: 0.64 },
+  ai:       { label: "AI",       color: "#fbbf24", cx: 0.48, cy: 0.16 }
+};
+const SKILLS = [
+  { g: "frontend", name: "React",            lvl: "Expert",     yrs: 6, dx: -0.05, dy: -0.08, d: "Concurrent features, RSC, performance profiling" },
+  { g: "frontend", name: "TypeScript",       lvl: "Expert",     yrs: 5, dx: 0.05,  dy: -0.05, d: "Strict configs, advanced generics, type-level design" },
+  { g: "frontend", name: "CSS Architecture", lvl: "Expert",     yrs: 6, dx: -0.07, dy: 0.04,  d: "Design tokens, layers, container queries" },
+  { g: "frontend", name: "Web Animation",    lvl: "Advanced",   yrs: 4, dx: 0.03,  dy: 0.08,  d: "FLIP, spring physics, scroll-driven timelines" },
+  { g: "frontend", name: "Svelte",           lvl: "Advanced",   yrs: 3, dx: 0.09,  dy: 0.02,  d: "Compiler-first mindset, stores, transitions" },
+  { g: "frontend", name: "Accessibility",    lvl: "Advanced",   yrs: 4, dx: -0.01, dy: -0.12, d: "WCAG 2.1 AA, screen-reader testing, focus systems" },
+
+  { g: "backend", name: "Node.js",    lvl: "Expert",     yrs: 6, dx: -0.06, dy: -0.05, d: "Streams, worker threads, high-throughput APIs" },
+  { g: "backend", name: "Go",         lvl: "Advanced",   yrs: 3, dx: 0.05,  dy: -0.08, d: "gRPC services, concurrency patterns, CLIs" },
+  { g: "backend", name: "PostgreSQL", lvl: "Advanced",   yrs: 5, dx: -0.03, dy: 0.07,  d: "Query planning, partitioning, zero-downtime migrations" },
+  { g: "backend", name: "GraphQL",    lvl: "Advanced",   yrs: 4, dx: 0.07,  dy: 0.04,  d: "Federation, persisted queries, N+1 hunting" },
+  { g: "backend", name: "Redis",      lvl: "Proficient", yrs: 4, dx: 0.11,  dy: -0.02, d: "Caching layers, pub/sub, rate limiting" },
+  { g: "backend", name: "Python",     lvl: "Proficient", yrs: 5, dx: -0.10, dy: 0.01,  d: "FastAPI, data pipelines, ML glue code" },
+
+  { g: "cloud", name: "AWS",        lvl: "Advanced",   yrs: 4, dx: -0.05, dy: -0.07, d: "ECS, Lambda, CloudFront, cost autopsy" },
+  { g: "cloud", name: "Docker",     lvl: "Expert",     yrs: 5, dx: 0.05,  dy: -0.04, d: "Multi-stage builds, sub-100MB images" },
+  { g: "cloud", name: "Kubernetes", lvl: "Proficient", yrs: 3, dx: 0.08,  dy: 0.05,  d: "Deployments, HPA, operators — respectfully" },
+  { g: "cloud", name: "Terraform",  lvl: "Proficient", yrs: 3, dx: -0.04, dy: 0.08,  d: "Modular IaC, state discipline, drift detection" },
+  { g: "cloud", name: "CI/CD",      lvl: "Advanced",   yrs: 5, dx: -0.10, dy: 0.02,  d: "Pipeline design, preview envs, deploy gates" },
+
+  { g: "design", name: "Figma",          lvl: "Advanced",   yrs: 5, dx: -0.05, dy: -0.06, d: "Auto-layout mastery, variables, plugin scripting" },
+  { g: "design", name: "Design Systems", lvl: "Expert",     yrs: 4, dx: 0.04,  dy: -0.09, d: "Token pipelines, governance, adoption strategy" },
+  { g: "design", name: "Prototyping",    lvl: "Advanced",   yrs: 5, dx: 0.06,  dy: 0.04,  d: "Code-first prototypes over static mockups" },
+  { g: "design", name: "Motion Design",  lvl: "Advanced",   yrs: 3, dx: -0.06, dy: 0.06,  d: "Easing systems, choreography, 60fps budgets" },
+
+  { g: "ai", name: "LLM Integration",    lvl: "Advanced",   yrs: 2, dx: -0.06, dy: -0.03, d: "Tool use, agents, structured outputs in prod" },
+  { g: "ai", name: "RAG Pipelines",      lvl: "Advanced",   yrs: 2, dx: 0.06,  dy: -0.05, d: "Chunking strategy, embeddings, hybrid retrieval" },
+  { g: "ai", name: "Prompt Engineering", lvl: "Advanced",   yrs: 2, dx: 0.02,  dy: 0.07,  d: "Eval-driven iteration, not vibes-driven" },
+  { g: "ai", name: "TensorFlow",         lvl: "Proficient", yrs: 2, dx: -0.09, dy: 0.05,  d: "Fine-tuning, on-device inference experiments" }
+];
+
+const conCanvas = $("#constellation-canvas");
+const conCtx = conCanvas.getContext("2d");
+const tooltip = $("#constellation-tooltip");
+const legendWrap = $("#constellation-legend");
+let conW = 0, conH = 0, activeGroup = null, hoverSkill = null, conMouse = { x: -1, y: -1 };
+let starNodes = [];
+
+function layoutConstellation() {
+  const rect = conCanvas.parentElement.getBoundingClientRect();
+  conW = rect.width; conH = conCanvas.offsetHeight || 500;
+  conCanvas.width = conW * DPR; conCanvas.height = conH * DPR;
+  conCtx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  // Recompute pixel positions; clamp inside the canvas with padding
+  const pad = 46;
+  starNodes = SKILLS.map(s => {
+    const grp = GROUPS[s.g];
+    const spread = conW < 640 ? 1.55 : 1; // spread more on narrow screens
+    return {
+      ...s,
+      x: clamp((grp.cx + s.dx * spread) * conW, pad, conW - pad),
+      y: clamp((grp.cy + s.dy * spread) * conH, pad, conH - pad),
+      tw: Math.random() * Math.PI * 2,
+      r: s.lvl === "Expert" ? 4.4 : s.lvl === "Advanced" ? 3.4 : 2.6
+    };
+  });
+}
+
+function drawConstellation(t) {
+  conCtx.clearRect(0, 0, conW, conH);
+
+  // Constellation lines: connect each star to its 2 nearest siblings in the same group
+  for (const key of Object.keys(GROUPS)) {
+    const nodes = starNodes.filter(n => n.g === key);
+    const grp = GROUPS[key];
+    const dimmed = activeGroup && activeGroup !== key;
+    conCtx.strokeStyle = grp.color + (dimmed ? "22" : "55");
+    conCtx.lineWidth = 1;
+    for (const n of nodes) {
+      const near = nodes.filter(o => o !== n)
+        .sort((a, b) => Math.hypot(a.x - n.x, a.y - n.y) - Math.hypot(b.x - n.x, b.y - n.y))
+        .slice(0, 2);
+      for (const o of near) {
+        conCtx.beginPath(); conCtx.moveTo(n.x, n.y); conCtx.lineTo(o.x, o.y); conCtx.stroke();
+      }
+    }
+    // Group label near cluster centre
+    const cx = nodes.reduce((s, n) => s + n.x, 0) / nodes.length;
+    const cy = Math.min(...nodes.map(n => n.y)) - 24;
+    conCtx.font = "600 11px " + getComputedStyle(document.body).getPropertyValue("--font-mono");
+    conCtx.textAlign = "center";
+    conCtx.fillStyle = grp.color + (dimmed ? "44" : "cc");
+    conCtx.fillText(grp.label.toUpperCase(), cx, Math.max(cy, 16));
+  }
+
+  // Stars
+  for (const n of starNodes) {
+    const grp = GROUPS[n.g];
+    const dimmed = activeGroup && activeGroup !== n.g;
+    const isHover = hoverSkill === n;
+    const twinkle = prefersReducedMotion ? 1 : 0.65 + 0.35 * Math.sin(t / 700 + n.tw);
+    const r = n.r * (isHover ? 1.9 : 1) * twinkle;
+
+    // Glow halo
+    const grad = conCtx.createRadialGradient(n.x, n.y, 0, n.x, n.y, r * 5);
+    grad.addColorStop(0, grp.color + (dimmed ? "26" : isHover ? "aa" : "66"));
+    grad.addColorStop(1, "transparent");
+    conCtx.fillStyle = grad;
+    conCtx.beginPath(); conCtx.arc(n.x, n.y, r * 5, 0, Math.PI * 2); conCtx.fill();
+
+    // Core
+    conCtx.fillStyle = dimmed ? grp.color + "55" : "#ffffff";
+    conCtx.beginPath(); conCtx.arc(n.x, n.y, r, 0, Math.PI * 2); conCtx.fill();
+  }
+
+  requestAnimationFrame(drawConstellation);
+}
+
+function pickSkill(x, y) {
+  let best = null, bestD = 26;
+  for (const n of starNodes) {
+    const d = Math.hypot(n.x - x, n.y - y);
+    if (d < bestD) { bestD = d; best = n; }
+  }
+  return best;
+}
+
+conCanvas.addEventListener("pointermove", e => {
+  const r = conCanvas.getBoundingClientRect();
+  conMouse.x = e.clientX - r.left; conMouse.y = e.clientY - r.top;
+  const hit = pickSkill(conMouse.x, conMouse.y);
+  hoverSkill = hit;
+  conCanvas.style.cursor = hit ? "pointer" : "crosshair";
+  if (hit) {
+    const grp = GROUPS[hit.g];
+    tooltip.innerHTML = `
+      <div class="ct-name"><span class="ct-dot" style="background:${grp.color};box-shadow:0 0 8px ${grp.color}"></span>${hit.name}</div>
+      <div class="ct-meta">${grp.label} · ${hit.lvl} · ${hit.yrs} yr${hit.yrs > 1 ? "s" : ""}</div>
+      <div class="ct-desc">${hit.d}</div>`;
+    const tx = clamp(hit.x + 18, 8, conW - 250);
+    const ty = clamp(hit.y - 14, 8, conH - 110);
+    tooltip.style.left = tx + "px"; tooltip.style.top = ty + "px";
+    tooltip.classList.add("is-visible");
+  } else {
+    tooltip.classList.remove("is-visible");
+  }
+});
+conCanvas.addEventListener("pointerleave", () => {
+  hoverSkill = null; tooltip.classList.remove("is-visible");
+});
+
+// Legend buttons
+for (const [key, grp] of Object.entries(GROUPS)) {
+  const btn = document.createElement("button");
+  btn.className = "legend-btn";
+  btn.style.setProperty("--c", grp.color);
+  btn.innerHTML = `<span class="dot"></span>${grp.label} <span style="opacity:.55">· ${SKILLS.filter(s => s.g === key).length}</span>`;
+  btn.setAttribute("aria-pressed", "false");
+  btn.addEventListener("click", () => {
+    activeGroup = activeGroup === key ? null : key;
+    $$(".legend-btn", legendWrap).forEach(b => { b.classList.remove("is-active"); b.setAttribute("aria-pressed", "false"); });
+    if (activeGroup) { btn.classList.add("is-active"); btn.setAttribute("aria-pressed", "true"); }
+  });
+  legendWrap.appendChild(btn);
+}
+
+// Accessible fallback list
+$("#skills-fallback").innerHTML = SKILLS
+  .map(s => `<li>${s.name} — ${GROUPS[s.g].label}, ${s.lvl}, ${s.yrs} years. ${s.d}</li>`).join("");
+
+layoutConstellation();
+requestAnimationFrame(drawConstellation);
+addEventListener("resize", layoutConstellation);
+
+/* ---------- 13. Achievement vault ---------- */
+const vaultScene = $("#vault-scene");
+const vaultDoor = $("#vault-door");
+const vaultStatus = $("#vault-status");
+const vaultHub = $(".vault-wheel .hub");
+
+function openVault() {
+  if (vaultScene.classList.contains("is-open")) return;
+  vaultScene.classList.add("is-open");
+  vaultDoor.setAttribute("aria-expanded", "true");
+  vaultStatus.textContent = "Access granted";
+  vaultHub.textContent = "🔓";
+}
+vaultDoor.addEventListener("click", openVault);
+vaultDoor.addEventListener("keydown", e => {
+  if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openVault(); }
+});
+
+/* ---------- 14. Roadmap spine fill ---------- */
+const roadTrack = $("#roadmap-track");
+const roadFill = $("#road-fill");
+function updateRoadmap() {
+  const r = roadTrack.getBoundingClientRect();
+  const progress = clamp((innerHeight * 0.75 - r.top) / r.height, 0, 1);
+  roadFill.style.height = `${progress * 100}%`;
+}
+addEventListener("scroll", updateRoadmap, { passive: true });
+updateRoadmap();
+
+/* ---------- 15. Communication terminal ---------- */
+const termBody = $("#terminal-body");
+const termForm = $("#terminal-form");
+const termInput = $("#terminal-input");
+const termHistory = [];
+let histIdx = -1;
+
+function termPrint(text, cls = "sys", useHTML = false) {
+  const line = document.createElement("div");
+  line.className = `t-line ${cls}`;
+  if (useHTML) line.innerHTML = text; else line.textContent = text;
+  termBody.appendChild(line);
+  termBody.scrollTop = termBody.scrollHeight;
+  return line;
+}
+
+// Types a line character by character (skipped if reduced motion)
+function termType(text, cls = "sys", speed = 12) {
+  return new Promise(resolve => {
+    if (prefersReducedMotion) { termPrint(text, cls); return resolve(); }
+    const line = termPrint("", cls);
+    let i = 0;
+    const iv = setInterval(() => {
+      line.textContent = text.slice(0, ++i);
+      termBody.scrollTop = termBody.scrollHeight;
+      if (i >= text.length) { clearInterval(iv); resolve(); }
+    }, speed);
+  });
+}
+
+async function termBoot() {
+  await termType("MINDPALACE COMMUNICATION ARRAY v4.2.0", "accent", 8);
+  await termType("secure channel established — encryption: quantum-ish 🔐", "sys", 6);
+  await termType("Gokul is reachable through this relay.", "sys", 6);
+  termPrint(" ");
+  termPrint("Type 'help' to list commands.", "warn");
+  termPrint(" ");
+}
+
+const COMMANDS = {
+  help() {
+    termPrint("Available commands:", "accent");
+    termPrint("  help            — this list");
+    termPrint("  whoami          — who is on the other end");
+    termPrint("  email           — get the email address");
+    termPrint("  socials         — all the orbits");
+    termPrint("  projects        — quick project index");
+    termPrint("  message <text>  — transmit a message to Gokul");
+    termPrint("  clear           — wipe the console");
+    termPrint("  sudo hire-me    — try it 😏");
+  },
+  whoami() {
+    termPrint("Gokul Suresh — Full-Stack Engineer & Product Designer", "ok");
+    termPrint("Kochi, India · UTC+5:30 · currently open to new orbits");
+    termPrint("6 yrs experience · 32 products shipped · 140k users reached");
+  },
+  email() {
+    termPrint("→ hello@gokulsuresh.dev", "ok", false);
+    termPrint('(click it in the cards on the left, or copy away)', "sys");
+  },
+  socials() {
+    termPrint("github    → github.com/gokulsuresh", "accent");
+    termPrint("linkedin  → linkedin.com/in/gokulsuresh", "accent");
+    termPrint("x/twitter → @gokulbuilds", "accent");
+  },
+  projects() {
+    Object.values(PROJECTS).forEach(p => termPrint(`◉ ${p.title} — ${p.tagline.split("—")[0].split(".")[0]}`, "sys"));
+    termPrint("scroll up to the Project Universe to explore each planet.", "warn");
+  },
+  clear() { termBody.innerHTML = ""; },
+  "sudo hire-me"() {
+    termPrint("[sudo] password for visitor: ********", "sys");
+    termPrint("Permission granted. Excellent decision. 🚀", "ok");
+    termPrint("Drafting an offer letter template… just kidding. Email hello@gokulsuresh.dev", "sys");
+  }
+};
+
+async function transmitMessage(msg) {
+  termPrint(`payload: "${msg}"`, "sys");
+  const line = termPrint("transmitting", "warn");
+  if (!prefersReducedMotion) {
+    for (let i = 0; i < 6; i++) {
+      await new Promise(r => setTimeout(r, 220));
+      line.textContent = "transmitting" + ".".repeat((i % 3) + 1) + " ▓".repeat(i + 1);
+    }
+  }
+  line.textContent = "transmission complete ✓";
+  line.className = "t-line ok";
+  await termType("Message relayed to Gokul's inbox. Expect a response within one Earth day.", "ok", 10);
+  termPrint("(demo mode: for a guaranteed delivery, email hello@gokulsuresh.dev)", "sys");
+}
+
+termForm.addEventListener("submit", async e => {
+  e.preventDefault();
+  const raw = termInput.value.trim();
+  if (!raw) return;
+  termInput.value = "";
+  termHistory.push(raw); histIdx = termHistory.length;
+  termPrint(`visitor@mindpalace:~$ ${raw}`, "user");
+
+  const lower = raw.toLowerCase();
+  if (COMMANDS[lower]) { COMMANDS[lower](); }
+  else if (lower.startsWith("message ")) { await transmitMessage(raw.slice(8).trim()); }
+  else if (lower === "message") { termPrint("usage: message <your text> — e.g. message Let's build something", "warn"); }
+  else if (lower === "exit" || lower === "quit") { termPrint("There is no exit from a mind palace. Only new rooms. 🚪", "warn"); }
+  else {
+    termPrint(`command not found: ${raw}`, "warn");
+    termPrint("try 'help' for the list of known commands.", "sys");
+  }
+  termPrint(" ");
+});
+
+// Command history with arrow keys
+termInput.addEventListener("keydown", e => {
+  if (e.key === "ArrowUp")   { e.preventDefault(); if (histIdx > 0) termInput.value = termHistory[--histIdx] || ""; }
+  if (e.key === "ArrowDown") { e.preventDefault(); if (histIdx < termHistory.length) termInput.value = termHistory[++histIdx] || ""; }
+});
+// Click anywhere in terminal focuses input
+$(".terminal").addEventListener("click", () => termInput.focus());
+
+// Boot the terminal when it scrolls into view
+let termBooted = false;
+new IntersectionObserver((entries, obs) => {
+  if (entries[0].isIntersecting && !termBooted) {
+    termBooted = true; termBoot(); obs.disconnect();
+  }
+}, { threshold: 0.3 }).observe($("#contact"));
+
+})();
+</script>
+</body>
+</html>
