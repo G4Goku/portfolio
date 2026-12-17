@@ -1,31 +1,34 @@
 # Gokul Suresh — portfolio
 
-Personal portfolio site built with React, TypeScript and Vite.
+Personal portfolio site in plain HTML, CSS and JavaScript. No framework, no build step, no `npm install`.
 
 ## Run it
 
+Open the folder in VS Code and click **Go Live** (Live Server extension), or open `index.html` through any static server:
+
 ```bash
-npm install
-npm run dev      # local dev server
-npm run build    # production build into dist/
-npm run preview  # serve the production build
+npx serve .            # or
+python -m http.server  # then visit http://localhost:8000
 ```
 
-## Update the content
+Opening `index.html` by double-clicking also works, though some browsers block the web font on `file://`.
 
-Everything on the page comes from [`src/content.ts`](src/content.ts): profile, the hero conversation,
-projects, experience, skills, education and contact details. Edit that file; no component changes needed.
+## Files
 
-To update the résumé, replace `public/Gokul_Suresh_Resume.pdf` (keep the file name, or change `profile.resume`).
+```
+index.html            all page content: edit text, projects, skills and contact details here
+css/style.css         design tokens (colors, type scale) at the top, then styles in page order
+js/main.js            hero chat animation, mobile menu, current-section highlight, copy email
+assets/               résumé PDF, favicon, self-hosted Instrument Sans font
+```
 
-## Structure
+## Common edits
 
-- `src/App.tsx` — page sections
-- `src/components/Chat.tsx` — the hero conversation (plays once on load, respects reduced motion, has a Replay button)
-- `src/components/CopyEmail.tsx` — copy-to-clipboard button in the contact section
-- `src/index.css` — design tokens and all styles
+- **Text and projects:** edit `index.html`; each section is marked with a comment like `<!-- ============ Skills ============ -->`.
+- **Chat messages:** edit the `<li class="chat__row ...">` items in the hero. Visitor rows keep the `.ticks` icon; Gokul rows keep the `.chat__typing` span. The timing adapts to message length automatically.
+- **Colors:** change the variables in `:root` at the top of `css/style.css`.
+- **Résumé:** replace `assets/Gokul_Suresh_Resume.pdf` (keep the file name).
 
 ## Deploy
 
-`npm run build` outputs a static site in `dist/`. It deploys as-is to Vercel, Netlify, Cloudflare Pages or
-GitHub Pages (for a GitHub Pages project site, set `base` in `vite.config.ts` to `/<repo-name>/`).
+Upload the folder as-is. Works on GitHub Pages (Settings → Pages → deploy from `main`, root folder), Netlify, Vercel or Cloudflare Pages with no build settings.

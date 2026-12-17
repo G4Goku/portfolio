@@ -11,14 +11,444 @@
     <meta name="theme-color" content="#f4f6f9" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Gokul Suresh | Full-stack developer (MERN)" />
-    <meta
-      property="og:description"
-      content="Full-stack developer building production web apps with React, Node.js and MongoDB."
-    />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta property="og:description" content="Full-stack developer building production web apps with React, Node.js and MongoDB." />
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+    <link rel="preload" href="assets/fonts/instrument-sans-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="css/style.css" />
+    <!-- Marks that JavaScript is on, so the chat can start hidden and animate in. -->
+    <script>document.documentElement.classList.add('js')</script>
+    <script src="js/main.js" defer></script>
   </head>
+
   <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <!-- ============ Top bar ============ -->
+    <header class="topbar">
+      <div class="wrap topbar__inner">
+        <a class="topbar__name" href="#top">Gokul Suresh</a>
+
+        <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">
+          <span class="menu-btn__bars" aria-hidden="true"></span>
+          <span class="menu-btn__label">Menu</span>
+        </button>
+
+        <nav id="site-nav" class="topbar__nav" aria-label="Sections">
+          <ul class="topbar__links">
+            <li><a href="#work">Work</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+          <a class="btn btn--small" href="assets/Gokul_Suresh_Resume.pdf" download>Résumé</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <!-- ============ Hero ============ -->
+      <section class="hero wrap" id="top">
+        <div class="hero__text">
+          <p class="status-pill"><span class="status-pill__dot" aria-hidden="true"></span>Open to full-stack roles</p>
+          <h1 class="hero__name">Gokul Suresh</h1>
+          <p class="hero__headline">Full-stack developer building production web apps with React, Node.js and MongoDB.</p>
+          <p class="hero__intro">
+            Three years at Urolime Technologies shipping web apps and microservices. Most recently the sole developer
+            on the Contato web app, from its encrypted real-time chat to its subscription plans.
+          </p>
+          <div class="hero__actions">
+            <a class="btn" href="mailto:g4gokulsuresh@gmail.com">Email me</a>
+            <a class="btn btn--ghost" href="assets/Gokul_Suresh_Resume.pdf" download>Download résumé (PDF)</a>
+          </div>
+          <p class="hero__meta">
+            <span>Ernakulam, Kerala, India</span>
+            <span>Speaks English and Malayalam</span>
+            <a href="https://www.linkedin.com/in/g4gokulsuresh" target="_blank" rel="noreferrer">LinkedIn</a>
+          </p>
+        </div>
+
+        <!-- The chat plays once when it scrolls into view. Edit the messages here. -->
+        <div class="hero__chat">
+          <figure class="chat" aria-label="A short conversation with Gokul Suresh">
+            <header class="chat__head">
+              <span class="chat__avatar" aria-hidden="true">GS</span>
+              <span class="chat__who">
+                <strong>Gokul Suresh</strong>
+                <span class="chat__status"><span class="chat__dot" aria-hidden="true"></span><span data-chat-status>Online</span></span>
+              </span>
+            </header>
+
+            <ol class="chat__body">
+              <li class="chat__row chat__row--visitor">
+                <p class="chat__bubble">
+                  <span class="visually-hidden">You: </span>Hi Gokul, what do you work on?
+                  <svg class="ticks" data-state="read" viewBox="0 0 18 11" width="18" height="11" role="img" aria-label="Read"><path d="M1 5.5 4.5 9 11 1.5" /><path class="ticks__second" d="M7.5 9 14 1.5" /></svg>
+                </p>
+              </li>
+              <li class="chat__row chat__row--gokul">
+                <span class="chat__typing" aria-hidden="true"><i></i><i></i><i></i></span>
+                <p class="chat__bubble">
+                  <span class="visually-hidden">Gokul: </span>Full-stack web apps on the MERN stack: React and Redux on the front, Node.js and Express services on the back, MongoDB underneath.
+                </p>
+              </li>
+              <li class="chat__row chat__row--visitor">
+                <p class="chat__bubble">
+                  <span class="visually-hidden">You: </span>Anything you owned end to end?
+                  <svg class="ticks" data-state="read" viewBox="0 0 18 11" width="18" height="11" role="img" aria-label="Read"><path d="M1 5.5 4.5 9 11 1.5" /><path class="ticks__second" d="M7.5 9 14 1.5" /></svg>
+                </p>
+              </li>
+              <li class="chat__row chat__row--gokul">
+                <span class="chat__typing" aria-hidden="true"><i></i><i></i><i></i></span>
+                <p class="chat__bubble">
+                  <span class="visually-hidden">Gokul: </span>The Contato web app. I took it over as the sole developer, built the encrypted chat, social login and subscription plans, and ran the client demos.
+                </p>
+              </li>
+              <li class="chat__row chat__row--visitor">
+                <p class="chat__bubble">
+                  <span class="visually-hidden">You: </span>Are you open to new roles?
+                  <svg class="ticks" data-state="read" viewBox="0 0 18 11" width="18" height="11" role="img" aria-label="Read"><path d="M1 5.5 4.5 9 11 1.5" /><path class="ticks__second" d="M7.5 9 14 1.5" /></svg>
+                </p>
+              </li>
+              <li class="chat__row chat__row--gokul">
+                <span class="chat__typing" aria-hidden="true"><i></i><i></i><i></i></span>
+                <p class="chat__bubble">
+                  <span class="visually-hidden">Gokul: </span>Yes, I’m looking for my next full-stack role. My résumé and email are on this page.
+                </p>
+              </li>
+            </ol>
+
+            <footer class="chat__foot">
+              <span class="chat__lock">
+                <svg viewBox="0 0 12 14" width="11" height="13" aria-hidden="true"><rect x="1" y="6" width="10" height="7.5" rx="1.5" fill="currentColor" /><path d="M3.25 6V4.25a2.75 2.75 0 0 1 5.5 0V6" fill="none" stroke="currentColor" stroke-width="1.5" /></svg>
+                End-to-end encrypted, like the chat I built for Contato
+              </span>
+              <button type="button" class="chat__replay" data-chat-replay hidden>Replay</button>
+            </footer>
+          </figure>
+        </div>
+      </section>
+
+      <!-- ============ Selected work ============ -->
+      <section class="section wrap" id="work" aria-labelledby="work-title">
+        <div class="section__aside">
+          <h2 id="work-title">Selected work</h2>
+          <p>Production products I built and maintained.</p>
+        </div>
+
+        <div class="section__main">
+          <!-- Featured: Contato -->
+          <article class="feature">
+            <header class="feature__head">
+              <h3 class="feature__name">Contato</h3>
+              <p class="feature__kind">Business networking platform</p>
+              <p class="role-tag">Sole web developer</p>
+            </header>
+            <p class="feature__summary">
+              A live networking product for businesses, with web and mobile apps backed by Node.js microservices. I took
+              over the web app as its only developer and owned feature development, delivery and client demos.
+            </p>
+
+            <div class="flow">
+              <h4 class="flow__title">How a chat message travels</h4>
+              <ol class="flow__steps">
+                <li>
+                  <strong>Encrypted on the sender’s device</strong>
+                  <span>The message is encrypted in the browser before it is sent.</span>
+                </li>
+                <li>
+                  <strong>Relayed live over Socket.IO</strong>
+                  <span>The server passes on ciphertext only, to every device the recipient is signed in on.</span>
+                </li>
+                <li>
+                  <strong>Decrypted, stored, acknowledged</strong>
+                  <span>The recipient’s app decrypts it, keeps it in IndexedDB for offline use, and sends back delivered and read receipts.</span>
+                </li>
+              </ol>
+            </div>
+
+            <dl class="feature__grid">
+              <div class="feature__item">
+                <dt>Social sign-in</dt>
+                <dd>OAuth 2.0 login with Google, Microsoft and LinkedIn, plus a multi-step signup wizard on JWT authentication.</dd>
+              </div>
+              <div class="feature__item">
+                <dt>Subscription plans</dt>
+                <dd>Plan-based feature restrictions and subscription flows that gate premium features across the whole app.</dd>
+              </div>
+              <div class="feature__item">
+                <dt>Business modules</dt>
+                <dd>Core React modules for leads management, analytics dashboards and scheduling.</dd>
+              </div>
+              <div class="feature__item">
+                <dt>Front-end performance</dt>
+                <dd>Route-level lazy loading, reusable layout primitives and skeleton loaders to keep the app fast as it grew.</dd>
+              </div>
+            </dl>
+
+            <ul class="stack" aria-label="Contato tech stack">
+              <li>React 18</li><li>Redux Toolkit</li><li>Redux-Saga</li><li>Node.js</li><li>Express.js</li><li>MongoDB</li><li>Socket.IO</li><li>IndexedDB</li><li>Docker</li>
+            </ul>
+          </article>
+
+          <!-- Other projects -->
+          <div class="projects">
+            <article class="project">
+              <h3 class="project__name">BHL</h3>
+              <p class="project__kind">Bulk cattle feed ordering platform</p>
+              <p class="role-tag">Full-stack developer</p>
+              <ul class="list">
+                <li>REST APIs for inventory, order management and delivery tracking.</li>
+                <li>Admin portal modules for day-to-day operations and reporting.</li>
+                <li>JWT authentication with role-based access control.</li>
+              </ul>
+              <ul class="stack" aria-label="BHL tech stack">
+                <li>React.js</li><li>Node.js</li><li>Express.js</li><li>MongoDB</li><li>JWT</li>
+              </ul>
+            </article>
+
+            <article class="project">
+              <h3 class="project__name">Verify</h3>
+              <p class="project__kind">Authentication and verification platform</p>
+              <p class="role-tag">Full-stack contributor</p>
+              <ul class="list">
+                <li>Contributed to a scalable verification platform built on an N-tier architecture.</li>
+                <li>Built front-end screens in React and Angular, and backend APIs and services in Node.js and Express.</li>
+              </ul>
+              <ul class="stack" aria-label="Verify tech stack">
+                <li>React.js</li><li>Angular</li><li>Node.js</li><li>Express.js</li><li>MongoDB</li><li>Docker</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ Experience ============ -->
+      <section class="section wrap" id="experience" aria-labelledby="exp-title">
+        <div class="section__aside">
+          <h2 id="exp-title">Experience</h2>
+          <p>Education and work since 2019.</p>
+        </div>
+        <div class="section__main">
+          <!-- Timeline: 2019 to 2026. --offset = years after 2019 the bar starts, --span = its length in years. -->
+          <div class="timeline">
+            <ol class="timeline__axis" aria-hidden="true">
+              <li style="--i: 0">2019</li>
+              <li style="--i: 1">2020</li>
+              <li style="--i: 2">2021</li>
+              <li style="--i: 3">2022</li>
+              <li style="--i: 4">2023</li>
+              <li style="--i: 5">2024</li>
+              <li style="--i: 6">2025</li>
+              <li style="--i: 7">2026</li>
+            </ol>
+            <ol class="timeline__items">
+              <li class="timeline__item timeline__item--edu" style="--offset: 0; --span: 3">
+                <span class="timeline__bar" aria-hidden="true"></span>
+                <strong>Diploma in Computer Engineering</strong>
+                <span>State Board of Technical Education, 2019 – 2022</span>
+              </li>
+              <li class="timeline__item timeline__item--work" style="--offset: 4; --span: 3">
+                <span class="timeline__bar" aria-hidden="true"></span>
+                <strong>Full Stack Developer (MERN)</strong>
+                <span>Urolime Technologies, 2023 – 2026</span>
+              </li>
+            </ol>
+          </div>
+
+          <article class="job">
+            <header class="job__head">
+              <div>
+                <h3 class="job__title">Full Stack Developer (MERN)</h3>
+                <p class="job__company">Urolime Technologies, Ernakulam, Kerala</p>
+              </div>
+              <p class="job__period">2023 – 2026</p>
+            </header>
+            <ul class="list">
+              <li>Took over the Contato web app as its sole developer, owning core features, delivery and client demos.</li>
+              <li>Designed RESTful APIs across multiple Node.js and Express microservices behind a live web and mobile product.</li>
+              <li>Built reusable, responsive React components that sped up development and kept the design consistent.</li>
+              <li>Tuned MongoDB performance on large datasets through schema design, aggregation pipelines and indexing.</li>
+              <li>Worked with DevOps on Docker and CI/CD (GitHub, GitLab), shipping in Agile sprints tracked in Jira.</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <!-- ============ Skills ============
+           Drawn as the layers of a full-stack app.
+           chip--core = core MERN skill, chip--learning = learning now. -->
+      <section class="section wrap" id="skills" aria-labelledby="skills-title">
+        <div class="section__aside">
+          <h2 id="skills-title">Skills</h2>
+          <p>Laid out the way they fit together in a full-stack app.</p>
+          <ul class="legend" aria-label="Legend">
+            <li><span class="chip chip--core chip--swatch" aria-hidden="true"></span>Core MERN stack</li>
+            <li><span class="chip chip--learning chip--swatch" aria-hidden="true"></span>Learning now</li>
+          </ul>
+        </div>
+
+        <div class="section__main">
+          <div class="arch">
+            <div class="arch__main">
+              <!-- Frontend -->
+              <div class="layer">
+                <div class="layer__head">
+                  <span class="layer__icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="18" height="18"><rect x="3" y="4.5" width="18" height="15" rx="2.5" /><path d="M3 9h18M6.5 6.75h.01M9 6.75h.01" /></svg>
+                  </span>
+                  <h3>Frontend</h3>
+                  <p>What people see and use</p>
+                </div>
+                <ul class="chips">
+                  <li class="chip chip--core">React 18 and Hooks</li>
+                  <li class="chip">Redux Toolkit</li>
+                  <li class="chip">Redux-Saga</li>
+                  <li class="chip">React Router</li>
+                  <li class="chip">Angular</li>
+                  <li class="chip">Material UI</li>
+                  <li class="chip">Bootstrap 5</li>
+                  <li class="chip">IndexedDB</li>
+                </ul>
+              </div>
+
+              <div class="link">
+                <svg class="link__arrow" viewBox="0 0 12 32" width="12" height="32" aria-hidden="true"><path d="M6 3v26M2.5 6.5 6 3l3.5 3.5M2.5 25.5 6 29l3.5-3.5" /></svg>
+                <span>REST APIs and real-time WebSockets (Socket.IO)</span>
+              </div>
+
+              <!-- Backend -->
+              <div class="layer">
+                <div class="layer__head">
+                  <span class="layer__icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="18" height="18"><rect x="3.5" y="4" width="17" height="7" rx="2" /><rect x="3.5" y="13" width="17" height="7" rx="2" /><path d="M7 7.5h.01M7 16.5h.01M11 7.5h6M11 16.5h6" /></svg>
+                  </span>
+                  <h3>Backend</h3>
+                  <p>APIs and services</p>
+                </div>
+                <ul class="chips">
+                  <li class="chip chip--core">Node.js</li>
+                  <li class="chip chip--core">Express.js</li>
+                  <li class="chip">REST API design</li>
+                  <li class="chip">Microservices</li>
+                  <li class="chip">Socket.IO</li>
+                </ul>
+                <div class="layer__group">
+                  <span>Between services</span>
+                  <ul class="chips">
+                    <li class="chip">Kafka</li>
+                    <li class="chip">gRPC</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="link">
+                <svg class="link__arrow" viewBox="0 0 12 32" width="12" height="32" aria-hidden="true"><path d="M6 3v26M2.5 6.5 6 3l3.5 3.5M2.5 25.5 6 29l3.5-3.5" /></svg>
+                <span>Mongoose models and queries</span>
+              </div>
+
+              <!-- Data -->
+              <div class="layer">
+                <div class="layer__head">
+                  <span class="layer__icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="18" height="18"><ellipse cx="12" cy="6" rx="7.5" ry="2.75" /><path d="M4.5 6v12c0 1.5 3.4 2.75 7.5 2.75s7.5-1.25 7.5-2.75V6M4.5 12c0 1.5 3.4 2.75 7.5 2.75s7.5-1.25 7.5-2.75" /></svg>
+                  </span>
+                  <h3>Data</h3>
+                  <p>Storage and performance</p>
+                </div>
+                <ul class="chips">
+                  <li class="chip chip--core">MongoDB</li>
+                  <li class="chip">Mongoose</li>
+                  <li class="chip">Aggregation pipelines</li>
+                  <li class="chip">Indexing</li>
+                  <li class="chip">Schema design</li>
+                  <li class="chip">Query optimization</li>
+                  <li class="chip chip--learning">PostgreSQL and SQL</li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- Auth runs across every layer -->
+            <div class="layer layer--side">
+              <div class="layer__head">
+                <span class="layer__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="18" height="18"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.2 7.5 9.5 4.3-1.3 7.5-4.9 7.5-9.5V6L12 3Z" /><path d="m9 12 2.2 2.2L15.5 10" /></svg>
+                </span>
+                <h3>Auth and security</h3>
+              </div>
+              <p class="layer__note">Built into every layer above, from sign-in screens to API guards and encrypted messages.</p>
+              <ul class="chips chips--stack">
+                <li class="chip">JWT</li>
+                <li class="chip">OAuth 2.0</li>
+                <li class="chip">Google sign-in</li>
+                <li class="chip">Microsoft MSAL</li>
+                <li class="chip">LinkedIn sign-in</li>
+                <li class="chip">RBAC</li>
+                <li class="chip">End-to-end encryption</li>
+              </ul>
+            </div>
+
+            <!-- Delivery -->
+            <div class="layer layer--delivery">
+              <div class="layer__head">
+                <span class="layer__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="18" height="18"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Z" /><path d="m4 7.5 8 4.5 8-4.5M12 12v9" /></svg>
+                </span>
+                <h3>Delivery</h3>
+                <p>Shipping and teamwork</p>
+              </div>
+              <ul class="chips">
+                <li class="chip">Docker</li>
+                <li class="chip">Git</li>
+                <li class="chip">GitHub</li>
+                <li class="chip">GitLab</li>
+                <li class="chip">CI/CD</li>
+                <li class="chip">Postman</li>
+                <li class="chip">Jira</li>
+                <li class="chip">Figma</li>
+                <li class="chip">Agile/Scrum</li>
+              </ul>
+            </div>
+
+            <!-- Languages -->
+            <div class="layer layer--lang">
+              <div class="layer__head">
+                <span class="layer__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="18" height="18"><path d="m8.5 7.5-5 4.5 5 4.5M15.5 7.5l5 4.5-5 4.5M13.5 5l-3 14" /></svg>
+                </span>
+                <h3>Languages</h3>
+              </div>
+              <ul class="chips">
+                <li class="chip chip--core">JavaScript (ES6+)</li>
+                <li class="chip">TypeScript</li>
+                <li class="chip">HTML5</li>
+                <li class="chip">CSS3</li>
+                <li class="chip">SCSS</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ Contact ============ -->
+      <section class="contact" id="contact" aria-labelledby="contact-title">
+        <div class="wrap contact__inner">
+          <h2 id="contact-title" class="contact__title">Hiring for a full-stack or MERN role? I’d like to hear about it.</h2>
+          <div class="contact__email">
+            <a href="mailto:g4gokulsuresh@gmail.com">g4gokulsuresh@gmail.com</a>
+            <button type="button" class="copy" data-copy="g4gokulsuresh@gmail.com"><span aria-live="polite">Copy email</span></button>
+          </div>
+          <ul class="contact__list">
+            <li><span>Phone</span><a href="tel:+918129407734">+91 81294 07734</a></li>
+            <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/g4gokulsuresh" target="_blank" rel="noreferrer">linkedin.com/in/g4gokulsuresh</a></li>
+            <li><span>Based in</span>Ernakulam, Kerala, India</li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer wrap">
+      <p>© <span data-year>2026</span> Gokul Suresh</p>
+      <p>Hand-built with HTML, CSS and JavaScript.</p>
+    </footer>
   </body>
 </html>
